@@ -1156,6 +1156,34 @@ a.hero__try:focus-visible {
   margin: 0 auto 1.5rem;
 }
 
+.help {
+  padding: 2.4rem 0 0.2rem;
+}
+
+.help h2 {
+  margin: 0;
+  max-width: none;
+  font-size: 1.15rem;
+  letter-spacing: -0.03em;
+}
+
+.help__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.15rem;
+  margin: 0.7rem 0 0;
+}
+
+.help__links a {
+  color: var(--indigo);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.help__links a:hover {
+  text-decoration: underline;
+}
+
 .footer {
   padding: 2.1rem 0 2.6rem;
   border-top: 1px solid var(--line);
