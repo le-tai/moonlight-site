@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moonlight Shifts · Interactive User Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --pg:#F4F2EC;--tx:#191B2E;--mu:#5C5A68;--ln:#DDD8CC;--cd:#FFFFFF;
+  --pri:#4F46E5;--acc:#C79A53;--hero:#191B2E;--tile:#14152C;
+  --ok:#1F8A4C;--bad:#C2415A;--warn:#B45309;
+}
+:root[data-theme=dark]{
+  color-scheme:dark;
+  --pg:#0B0C14;--tx:#F4F2EC;--mu:#A8A6B3;--ln:#2A2B38;--cd:#161722;
+  --pri:#8B86F5;--acc:#D8B06A;--hero:#000000;--tile:#14152C;
+  --ok:#3BAE6B;--bad:#E0607E;--warn:#E0A23B;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--pg);color:var(--tx);font:16px/1.5 Manrope,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:36px 20px 56px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"intro stage" "ctl stage";column-gap:48px;align-items:start}
+.intro{grid-area:intro;padding-top:12px}
+.ctls{grid-area:ctl}
+.stage{grid-area:stage;position:sticky;top:18px}
+.brand{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.mark{width:64px;height:64px;flex:none;display:block}
+.hd{margin:0;font-size:clamp(30px,4.4vw,46px);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.badge{display:inline-flex;align-items:center;margin-top:6px;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--pri) 12%,transparent);color:var(--pri);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.lede{margin:12px 0 0;color:var(--mu);max-width:36em;font-size:16.5px}
+.notice{margin:14px 0 0;padding:10px 12px;border-radius:12px;border:1px solid var(--ln);background:var(--cd);font-size:13.5px;font-weight:700;color:var(--mu);max-width:460px}
+.crow{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.sb{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:var(--cd);font-weight:700;font-size:14.5px}
+.sb.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+.planpill{display:inline-flex;padding:4px;border-radius:999px;border:1px solid var(--ln);background:var(--cd);margin-top:14px}
+.planpill button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;font-weight:800;font-size:14px;color:var(--mu)}
+.planpill button[aria-pressed=true]{background:var(--pri);color:#fff}
+.segv{display:flex;gap:4px;padding:4px;border-radius:14px;background:var(--cd);border:1px solid var(--ln);max-width:460px;margin-top:18px}
+.segv button{flex:1;min-height:42px;border:0;border-radius:10px;background:none;font-weight:700;font-size:14.5px;color:var(--mu)}
+.segv button[aria-pressed=true]{background:var(--tx);color:var(--pg)}
+.panel{margin-top:16px;max-width:460px}
+.scl{display:grid;gap:8px}
+.scb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:56px;padding:8px 12px;border-radius:16px;border:1px solid var(--ln);background:var(--cd)}
+.scb[aria-current=true]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
+.scb .no{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--pri);color:#fff;flex:none}
+.scb .t{display:block;font-weight:700;font-size:14.5px;line-height:1.25}
+.scb .s{display:block;font-size:12.5px;color:var(--mu)}
+.protag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--acc) 22%,transparent);color:var(--acc);font-size:11px;font-weight:800}
+.glist{display:grid;gap:8px}
+.gitem{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--ln);background:var(--cd)}
+.gitem b{display:block;font-size:14.5px}
+.gitem span{display:block;font-size:13px;color:var(--mu);margin-top:2px}
+.fine{font-size:13.5px;color:var(--mu);margin:16px 0 0;max-width:460px}
+
+.phone{--w:min(402px,calc(100vw - 28px));width:var(--w);aspect-ratio:402/874;border-radius:58px;background:#0B0B0F;padding:11px;box-shadow:0 0 0 2px #2C2C33,0 36px 80px -28px rgba(20,21,44,.45);zoom:var(--z,1)}
+.scrn{position:relative;height:100%;border-radius:48px;overflow:hidden;background:var(--cv);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",sans-serif;font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
+.island{position:absolute;top:11px;left:50%;translate:-50% 0;width:118px;height:34px;border-radius:20px;background:#000;z-index:90}
+.sbar{position:absolute;inset:0 0 auto;height:52px;display:flex;justify-content:space-between;align-items:center;padding:6px 28px 0 34px;font-weight:700;font-size:15px;z-index:70;pointer-events:none;color:var(--ink)}
+.hbar{position:absolute;bottom:8px;left:50%;translate:-50% 0;width:128px;height:5px;border-radius:9px;background:var(--ink);opacity:.8;z-index:80;pointer-events:none}
+#app{position:absolute;inset:0}
+.scr{position:absolute;inset:0;overflow-y:auto;padding:58px 16px 108px;scrollbar-width:none;background:var(--cv)}
+.scr::-webkit-scrollbar{display:none}
+.scr.notabs{padding-bottom:36px}
+.lt{font-size:32px;font-weight:800;letter-spacing:-.8px;margin:2px 0 4px}
+.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+.sec{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:18px 4px 8px}
+.mu{color:var(--mut)}
+.card{background:var(--sf);border-radius:22px;padding:16px;margin-bottom:12px;border:1px solid var(--cbd);box-shadow:var(--lift)}
+.hero{background:var(--hero);color:#F7F4EC;border-radius:24px;padding:18px;margin-bottom:12px}
+.hero .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.hero .n{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1.05;margin:4px 0 10px;font-variant-numeric:tabular-nums}
+.hero .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hero .row3 span{display:block;font-size:11px;opacity:.7}
+.hero .row3 b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.delta{display:inline-flex;margin-top:10px;padding:4px 8px;border-radius:999px;background:rgba(199,154,83,.18);color:#E8C98A;font-size:12px;font-weight:700}
+.lg{background:var(--sf);border-radius:20px;overflow:hidden;margin-bottom:12px;border:1px solid var(--cbd)}
+.r{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;min-height:56px;text-align:left;background:none;border:0;color:inherit;border-top:1px solid var(--line)}
+.lg .r:first-child,.card .r:first-child{border-top:0}
+.grow{flex:1;min-width:0}
+.r .t{display:block;font-weight:600}
+.r .s{display:block;font-size:13px;color:var(--mut)}
+.dotc{width:10px;height:10px;border-radius:50%;flex:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chip{flex:none;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid transparent;background:var(--tint);color:var(--soft);font-size:13px;font-weight:700}
+.chip[aria-pressed=true],.chip.on{background:var(--pri);color:#fff}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 12px}
+.qa button{border:0;background:var(--sf);border-radius:16px;padding:10px 6px;font-size:12px;font-weight:700;color:var(--ink);border:1px solid var(--cbd)}
+.meter{height:8px;border-radius:99px;background:var(--tint);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--acc))}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;border-radius:14px;border:0;font-weight:700;font-size:16px;background:var(--pri);color:#fff}
+.btn.w{width:100%}
+.btn.alt{background:var(--tint);color:var(--ink)}
+.btn.gold{background:var(--acc);color:#191B2E}
+.btn:disabled{opacity:.45}
+.seg{display:flex;gap:4px;background:var(--tint);border-radius:12px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;min-height:36px;border:0;border-radius:9px;background:none;font-weight:700;font-size:13px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--sf);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.inp,select.inp{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--fld);padding:8px 12px;font-size:16px;color:var(--ink)}
+.lbl{display:block;font-size:12px;font-weight:700;color:var(--soft);margin:12px 2px 6px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal .hdn{font-size:11px;color:var(--mut);font-weight:700;padding:4px 0}
+.cal button{border:0;background:none;min-height:42px;border-radius:12px;display:grid;justify-items:center;align-content:center;gap:3px;color:var(--ink);font-weight:600}
+.cal button.out{opacity:.35}
+.cal button.td{background:var(--tint)}
+.cal button[aria-pressed=true]{background:var(--pri);color:#fff}
+.dots{display:flex;gap:3px;min-height:6px}
+.dots i{width:5px;height:5px;border-radius:50%}
+.tabs{position:absolute;left:10px;right:10px;bottom:20px;height:64px;border-radius:28px;display:flex;padding:4px;background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--gl);z-index:40}
+.tb{flex:1;border:0;background:none;border-radius:22px;display:grid;justify-items:center;align-content:center;gap:2px;color:var(--ink);font-size:10.5px;font-weight:600}
+.tb.on{color:var(--pri);background:var(--selc)}
+.tb.log{background:var(--pri);color:#fff;border-radius:20px;margin:2px}
+.tb svg{display:block}
+.ov{position:absolute;inset:0;background:rgba(10,12,20,.45);z-index:60;display:flex;align-items:flex-end}
+.sheet{margin:8px;width:100%;max-height:88%;overflow-y:auto;background:var(--sf);border-radius:28px;padding:16px 16px 22px;scrollbar-width:none}
+.shd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.shd h2{margin:0;font-size:22px;letter-spacing:-.4px}
+.x{width:32px;height:32px;border-radius:50%;border:0;background:var(--tint);font-weight:800}
+.pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:700;background:var(--tint);color:var(--soft)}
+.pill.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.pill.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.pill.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.bars .row{display:grid;grid-template-columns:7.2em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:13px;margin:8px 0}
+.preview{background:var(--tint);border-radius:16px;padding:12px 14px;margin:12px 0}
+.preview b{font-size:28px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.lock{position:absolute;inset:0;z-index:75;background:linear-gradient(#1a1c2e,#07080f);color:#fff;display:flex;flex-direction:column;align-items:center;padding:72px 16px 40px}
+.lk-time{font-size:76px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.livepill{margin-top:28px;width:100%;border:0;border-radius:22px;padding:12px 14px;background:rgba(255,255,255,.16);color:#fff;text-align:left}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;z-index:85;background:var(--ink);color:var(--cv);border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:600;text-align:center}
+.sw{width:50px;height:30px;border-radius:99px;border:0;background:var(--tint);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw[aria-checked=true]{background:var(--pri)}
+.sw[aria-checked=true]::after{left:23px}
+.back{border:0;background:none;color:var(--pri);font-weight:700;padding:0;min-height:36px}
+.timerface{text-align:center;padding:18px 8px}
+.timerface .tt{font-size:48px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ben{display:grid;gap:8px;margin:10px 0}
+.ben div{padding:10px 12px;border-radius:12px;background:var(--tint);font-size:14px;font-weight:600}
+.planopt{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--sf);margin-bottom:8px;text-align:left}
+.planopt[aria-pressed=true]{border-color:var(--pri)}
+
+.phone{
+  --cv:#F4F2EC;--sf:#FFFFFF;--tint:#EBE7DC;--ink:#191B2E;--soft:#3F3D4A;--mut:#6B6876;--line:#E4DFD3;
+  --pri:#4F46E5;--acc:#C79A53;--hero:#191B2E;--fld:#F7F5F0;--cbd:transparent;--lift:0 8px 20px rgba(25,27,46,.06);
+  --glass:rgba(255,255,255,.78);--gl:rgba(255,255,255,.95);--selc:#EEEAF8;--ok:#1F8A4C;--bad:#C2415A;--warn:#B45309;
+}
+.phone.dk{
+  --cv:#000000;--sf:#1C1C1E;--tint:#2C2C2E;--ink:#F5F5F7;--soft:#D1D1D6;--mut:#8E8E93;--line:#2C2C2E;
+  --pri:#8B86F5;--acc:#D8B06A;--hero:#1C1C1E;--fld:#2C2C2E;--cbd:rgba(255,255,255,.06);--lift:none;
+  --glass:rgba(28,28,30,.78);--gl:rgba(255,255,255,.12);--selc:#2A2A32;--ok:#3BAE6B;--bad:#E0607E;--warn:#E0A23B;
+}
+
+.tcap{position:fixed;z-index:200;left:max(20px,calc(50% - 600px));bottom:24px;width:min(460px,calc(100vw - 40px));background:var(--cd);color:var(--tx);border:1px solid var(--ln);border-radius:22px;padding:16px 18px 14px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.tc-h{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:800}
+.tc-k{color:var(--pri);text-transform:uppercase;letter-spacing:.06em}
+.tc-n{color:var(--mu)}
+.tc-t{font-size:20px;font-weight:800;margin:4px 0 6px;line-height:1.2}
+.tc-c{margin:0;font-size:15.5px}
+.tc-hint{margin:6px 0 0;font-size:13px;color:var(--mu)}
+.tc-b{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tc-b button{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:none;font-weight:700}
+.tc-b .pri{margin-left:auto;background:var(--pri);color:#fff;border-color:var(--pri);padding:0 20px}
+.tc-b button:disabled{opacity:.4}
+.tc-dots{display:flex;gap:4px;margin-top:10px}
+.tc-dots i{flex:1;height:4px;border-radius:9px;background:var(--ln)}
+.tc-dots i.on{background:var(--pri)}
+.tc-sum{margin:8px 0 0;padding-left:18px}
+.tc-sum li{margin:5px 0}
+#side>#tcap{position:sticky;top:16px;z-index:6;margin-top:14px;margin-bottom:4px}
+#side>#tcap:empty{display:none}
+#side .tcap{position:static;width:auto;max-width:460px}
+
+.spot{position:absolute;z-index:110;border:3px solid var(--pri);border-radius:14px;pointer-events:none;box-shadow:0 0 0 6px color-mix(in srgb,var(--pri) 22%,transparent);animation:pulse 1.4s ease-in-out infinite}
+.tapdot{position:absolute;z-index:120;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:color-mix(in srgb,var(--pri) 35%,transparent);box-shadow:0 0 0 2px var(--pri);pointer-events:none;animation:tap 1.1s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 28%,transparent)}50%{box-shadow:0 0 0 10px color-mix(in srgb,var(--pri) 0%,transparent)}}
+@keyframes tap{0%,100%{transform:scale(.85);opacity:.7}50%{transform:scale(1.15);opacity:1}}
+
+.mbar{display:none}
+.pexit,.pzoom{display:none}
+.ppanel{display:none}
+.pcrop,.pmove{display:contents}
+
+@media(max-width:920px){
+  .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "stage" "ctl";row-gap:24px}
+  .stage{position:static;justify-self:center}
+  .intro{padding-top:0}
+  .tcap{left:10px;right:10px;width:auto;bottom:10px}
+  body.touring .wrap{padding-bottom:280px}
+  .sb.pres{display:none}
+}
+@media(min-width:921px){
+  body.present .wrap{max-width:none;min-height:100vh;grid-template-columns:auto minmax(340px,440px);grid-template-areas:"stage panel";align-items:center;justify-content:center;column-gap:40px;padding:20px 36px}
+  body.present .intro,body.present #side,body.present #tcap{display:none!important}
+  body.present .ppanel{display:block;grid-area:panel}
+  body.present .stage{position:static}
+  body.present .pexit,body.present .pzoom{display:inline-flex;align-items:center;position:fixed;top:16px;z-index:210;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ln);background:var(--cd);font-weight:700}
+  body.present .pexit{right:16px}
+  body.present .pzoom{right:96px}
+  body.pzoomed .pcrop{display:block;height:var(--cropH,80vh);overflow:hidden;border-radius:40px;box-shadow:0 0 0 2px #2C2C33}
+  body.pzoomed .pmove{display:block;transition:transform .35s ease}
+  body.pzoomed .phone{box-shadow:none;zoom:1.18}
+}
+.tcap.pp{position:static;width:auto;max-width:440px;padding:24px}
+
+@media(max-width:600px){
+  html,body{height:100%;height:100dvh;overflow:hidden;overscroll-behavior:none}
+  .intro,#side,.pexit,.ppanel{display:none!important}
+  .wrap{display:block;padding:0;max-width:none}
+  .mbar{display:block;position:fixed;top:0;left:0;right:0;z-index:260;background:var(--cd);border-bottom:1px solid var(--ln);padding-top:env(safe-area-inset-top)}
+  .mtabs{display:flex;height:44px}
+  .mtabs button{flex:1;border:0;background:none;font-weight:800;font-size:14px;color:var(--mu)}
+  .mtabs button[aria-pressed=true]{color:var(--tx);box-shadow:inset 0 -3px 0 var(--pri)}
+  .mplan{display:flex;justify-content:center;padding:6px 10px 8px}
+  .mplan .planpill{margin:0}
+  .mpv{position:fixed;top:var(--mbH,96px);left:0;right:0;bottom:0;z-index:250;background:var(--pg);overflow:auto;padding:16px 14px calc(24px + env(safe-area-inset-bottom))}
+  .stage{position:fixed;top:var(--mbH,96px);left:0;right:0;bottom:var(--capH,0px);z-index:1;width:100%;justify-self:stretch}
+  .phone{--w:100%;width:100%;height:100%;aspect-ratio:auto;border-radius:0;padding:0;background:none;box-shadow:none!important;zoom:1}
+  .scrn{border-radius:0;width:100%;height:100%}
+  .island,.sbar,.hbar{display:none}
+  .scr{padding-top:14px}
+  .tcap{left:0;right:0;bottom:0;width:auto;border-radius:18px 18px 0 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));max-height:38dvh;overflow:auto}
+  .tcap:not(.end) .tc-t,.tcap .tc-hint{display:none}
+  body.touring .wrap{padding-bottom:0}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .spot,.tapdot,.sheet,.ov,.lock,.tcap{animation:none!important}
+  .tapdot{display:none}
+  body.pzoomed .pmove{transition:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="mbar" id="mbar">
+  <nav class="mtabs" aria-label="Sections">
+    <button data-s="mtab:app">App</button>
+    <button data-s="mtab:guide">Guide</button>
+    <button data-s="mtab:scn">Scenarios</button>
+    <button data-s="mtab:more">More</button>
+  </nav>
+  <div class="mplan"><div class="planpill" role="group" aria-label="Plan">
+    <button data-s="plan:free">Free</button>
+    <button data-s="plan:pro">Pro</button>
+  </div></div>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#14152C"/>
+        <path d="M14 46V18l18 20 18-20v28" fill="none" stroke="#C79A53" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M22 46V26l10 11 10-11v20" fill="none" stroke="#5B6CF0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h1 class="hd">Moonlight Shifts</h1>
+        <span class="badge">Interactive User Guide</span>
+      </div>
+    </div>
+    <p class="lede">A clickable iPhone guide to Moonlight Shifts, the moonlighting shift and income tracker for physicians and clinicians. Tap around the live app, or pick a scenario for a step-by-step walkthrough.</p>
+    <p class="notice">Sample data · nothing saved or sent</p>
+  </section>
+  <section class="ctls" id="side">
+    <div class="crow">
+      <button class="sb" data-s="reset:1">Start over</button>
+      <button class="sb pres" data-s="present:1">Present</button>
+      <button class="sb" data-s="theme:toggle" id="themeBtn">Light / Dark</button>
+    </div>
+    <div class="planpill" role="group" aria-label="Plan">
+      <button data-s="plan:free">Free</button>
+      <button data-s="plan:pro">Pro</button>
+    </div>
+    <div class="segv" role="tablist" aria-label="Guide views">
+      <button data-s="view:scn" aria-pressed="true">Scenarios (15)</button>
+      <button data-s="view:guide" aria-pressed="false">Guide</button>
+    </div>
+    <div class="panel" id="leftPanel"></div>
+    <p class="fine">Dr. Maya Chen’s sample moonlighting at Memorial Hermann ER and Bayou City Urgent Care. Nothing is saved or sent. Start over restores the sample.</p>
+  </section>
+  <section class="stage" aria-label="Phone" id="stage">
+    <div class="pcrop"><div class="pmove">
+      <div class="phone" id="phone">
+        <div class="scrn" id="scrn">
+          <div class="island"></div>
+          <div class="sbar" aria-hidden="true">
+            <span>9:41</span>
+            <span style="display:flex;gap:6px;align-items:center">
+              <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.5.5 3.4 1.3l1.2-1.3A6.7 6.7 0 0 0 8 4a6.7 6.7 0 0 0-4.6 1.8l1.2 1.3c.9-.8 2.1-1.3 3.4-1.3Zm0 3.5c-.5 0-1 .2-1.3.5L8 11.2l1.3-1.4c-.3-.3-.8-.5-1.3-.5Z"/></svg>
+              <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2" fill="currentColor"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="currentColor" opacity=".4"/></svg>
+            </span>
+          </div>
+          <div id="app"></div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+  <section class="ppanel" id="ppanel" aria-label="Presenter notes"></section>
+</main>
+<div id="pg"></div>
+<div id="tcap" aria-live="polite"></div>
+<button class="pzoom" id="pzoom" data-s="zoom:toggle" hidden>Zoom in</button>
+<button class="pexit" data-s="present:0">Exit</button>
+<script>
+{
+const IRS = 0.70;
+const COLORS = ['#5B6CF0','#2BB3A3','#E0A23B','#E0607E','#9B6BE0','#3BAE6B'];
+const PAYS = {
+  flat:{id:'flat',name:'Flat rate',tier:'free'},
+  hourly:{id:'hourly',name:'Hourly',tier:'free'},
+  day:{id:'day',name:'Day rate',tier:'free'},
+  cap:{id:'cap',name:'Hourly w/ cap',tier:'pro'},
+  tiered:{id:'tiered',name:'Tiered',tier:'pro'},
+  flathourly:{id:'flathourly',name:'Flat + hourly',tier:'pro'}
+};
+const PRO_BENEFITS = [
+  'Pay reconciliation — catch short paychecks',
+  'Deductions, mileage and quarterly tax cards',
+  'Credentials and CME, with renewal reminders',
+  'Calendar sync with Amion, QGenda and iCal',
+  'The shift timer, live on your Lock Screen',
+  'More employers, shift types and goals'
+];
+const TODAY = '2026-12-19';
+const MONTH = '2026-12';
+
+const money = n => '$' + Math.round(n).toLocaleString('en-US');
+const money2 = n => '$' + (Math.round(n*100)/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => 'id'+Math.random().toString(36).slice(2,9);
+const reduced = () => !!window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isMobile = () => !!window.matchMedia && matchMedia('(max-width: 600px)').matches;
+const presenting = () => U.present && innerWidth>920 && !isMobile();
+
+function parseHM(t){const [h,m]=String(t||'00:00').split(':').map(Number);return h*60+(m||0)}
+function hoursOf(start,end,overnight){
+  let a=parseHM(start), b=parseHM(end);
+  if(overnight || b<=a) b += 24*60;
+  return Math.max(0,(b-a)/60);
+}
+function calcPay(type, hours, days){
+  if(!type) return 0;
+  const h = hours||0, d = days||1;
+  if(type.pay==='flat') return type.rate;
+  if(type.pay==='hourly') return h*type.rate;
+  if(type.pay==='day') return d*type.rate;
+  if(type.pay==='cap') return Math.min(h*type.rate, type.cap||0);
+  if(type.pay==='tiered'){
+    const base = type.tierHours||8;
+    return Math.min(h,base)*type.rate + Math.max(0,h-base)*(type.rate2||type.rate);
+  }
+  if(type.pay==='flathourly') return (type.flat||0) + h*type.rate;
+  return 0;
+}
+function payLabel(type){
+  if(!type) return '';
+  if(type.pay==='flat') return money(type.rate)+' flat';
+  if(type.pay==='hourly') return money(type.rate)+'/hr';
+  if(type.pay==='day') return money(type.rate)+'/day';
+  if(type.pay==='cap') return money(type.rate)+'/hr · cap '+money(type.cap);
+  if(type.pay==='tiered') return money(type.rate)+'/hr then '+money(type.rate2)+'/hr after '+type.tierHours+'h';
+  if(type.pay==='flathourly') return money(type.flat)+' + '+money(type.rate)+'/hr';
+  return PAYS[type.pay]?.name||type.pay;
+}
+
+function sample(){
+  const employers = [
+    {id:'e1', name:'Memorial Hermann ER', tax:'1099'},
+    {id:'e2', name:'Bayou City Urgent Care', tax:'W-2'}
+  ];
+  const types = [
+    {id:'t1', name:'ER Night Shift', color:COLORS[0], pay:'hourly', rate:185, employerId:'e1'},
+    {id:'t2', name:'Weekend Call', color:COLORS[1], pay:'flat', rate:1400, employerId:'e2'},
+    {id:'t3', name:'Hospitalist Day', color:COLORS[2], pay:'day', rate:2200, employerId:'e1'},
+    {id:'t4', name:'Fast Track Cap', color:COLORS[3], pay:'cap', rate:175, cap:1600, employerId:'e1'},
+    {id:'t5', name:'Urgent Care Clinic', color:COLORS[4], pay:'hourly', rate:120, employerId:'e2'},
+    {id:'t6', name:'Locums Weekend', color:COLORS[5], pay:'flathourly', flat:400, rate:90, employerId:'e2'}
+  ];
+  const shifts = [
+    {id:'s1', employerId:'e1', typeId:'t1', date:'2026-12-05', start:'19:00', end:'07:00', overnight:true, hours:12, amount:2220, status:'completed', paid:true, deposited:2220, notes:'Quiet night'},
+    {id:'s2', employerId:'e1', typeId:'t3', date:'2026-12-06', start:'07:00', end:'19:00', overnight:false, hours:12, amount:2200, status:'completed', paid:true, deposited:2200, notes:''},
+    {id:'s3', employerId:'e2', typeId:'t2', date:'2026-12-12', start:'08:00', end:'20:00', overnight:false, hours:12, amount:1400, status:'completed', paid:true, deposited:1400, notes:''},
+    {id:'s4', employerId:'e2', typeId:'t5', date:'2026-12-13', start:'09:00', end:'17:00', overnight:false, hours:8, amount:960, status:'completed', paid:true, deposited:960, notes:''},
+    {id:'s5', employerId:'e1', typeId:'t1', date:'2026-12-18', start:'19:00', end:'07:00', overnight:true, hours:12, amount:2220, status:'completed', paid:true, deposited:1850, notes:'Short deposit'},
+    {id:'s6', employerId:'e1', typeId:'t4', date:'2026-12-11', start:'15:00', end:'23:00', overnight:false, hours:8, amount:1400, status:'completed', paid:false, deposited:null, notes:''},
+    {id:'s7', employerId:'e2', typeId:'t2', date:'2026-12-20', start:'08:00', end:'20:00', overnight:false, hours:12, amount:1400, status:'planned', paid:false, deposited:null, notes:'Scheduled weekend'},
+    {id:'s8', employerId:'e1', typeId:'t3', date:'2026-12-21', start:'07:00', end:'19:00', overnight:false, hours:12, amount:2200, status:'planned', paid:false, deposited:null, notes:''}
+  ];
+  return {
+    theme: 'light',
+    plan: 'free',
+    tab: 'home',
+    screen: null,
+    sheet: null,
+    setupComplete: true,
+    setupStep: 0,
+    employers, types, shifts,
+    goals: [{id:'g1', name:'December moonlighting', amount:12000, month:MONTH}],
+    expenses: [
+      {id:'x1', kind:'mileage', miles:42, amount:42*IRS, note:'Memorial Hermann round trip', date:'2026-12-05'},
+      {id:'x2', kind:'expense', miles:0, amount:18, note:'Hospital parking', date:'2026-12-06'}
+    ],
+    creds: [
+      {id:'c1', name:'Texas Medical License', expires:'2027-03-31', status:'current'},
+      {id:'c2', name:'DEA Registration', expires:'2027-01-15', status:'soon'},
+      {id:'c3', name:'BLS Certification', expires:'2026-11-30', status:'expired'},
+      {id:'c4', name:'CME · 50 hours', expires:'2027-06-30', status:'current', hours:32, need:50}
+    ],
+    reminders: {before:true, after:true},
+    calSync: {amion:false, qgenda:false, ical:false, imported:false},
+    log: defaultLog(),
+    logMode: 'form',
+    timer: {running:false, started:0, elapsed:0, employerId:'e1', typeId:'t1'},
+    lock: false,
+    shiftsView: 'cal',
+    calMonth: MONTH,
+    calDay: TODAY,
+    q: '',
+    filterEmp: 'all',
+    filterStatus: 'all',
+    reportPeriod: 'month',
+    customFrom: '2026-12-01',
+    customTo: '2026-12-31',
+    exportKind: 'csv',
+    payPlan: 'annual',
+    toast: '',
+    editId: null,
+    ovAmt: '',
+    depAmt: '',
+    goalName: 'December moonlighting',
+    goalAmt: '12000',
+    expMiles: 28,
+    expNote: 'Bayou City Urgent Care',
+    empName: '',
+    empTax: '1099',
+    typeName: '',
+    typePay: 'hourly',
+    typeRate: 150,
+    setupDraft: {emp:'', tax:'1099', type:'', pay:'hourly', rate:185, color:COLORS[0]}
+  };
+}
+function defaultLog(){
+  return {employerId:'e1', typeId:'t1', date:TODAY, start:'19:00', end:'07:00', overnight:true, override:'', notes:'', status:'completed', days:1};
+}
+function freshSetup(){
+  const s = sample();
+  s.plan = 'free';
+  s.setupComplete = false;
+  s.screen = 'setup';
+  s.setupStep = 0;
+  s.employers = [];
+  s.types = [];
+  s.shifts = [];
+  s.goals = [];
+  s.expenses = [];
+  s.tab = 'home';
+  s.sheet = null;
+  return s;
+}
+
+let S = sample();
+let T = null;
+const U = {present:false, zoom:false, view:'scn', mtab:'app'};
+
+const emp = id => S.employers.find(e=>e.id===id);
+const typ = id => S.types.find(t=>t.id===id);
+const shift = id => S.shifts.find(s=>s.id===id);
+const isPro = () => S.plan==='pro';
+function visibleTypes(){
+  const free = S.types.filter(t => PAYS[t.pay]?.tier==='free');
+  return isPro() ? S.types : free.slice(0,3);
+}
+function visibleTypeIds(){ return new Set(visibleTypes().map(t=>t.id)); }
+function visibleShifts(){
+  const ids = visibleTypeIds();
+  return S.shifts.filter(s => ids.has(s.typeId) || !typ(s.typeId));
+}
+function monthShifts(m){return visibleShifts().filter(s=>s.date.startsWith(m||MONTH))}
+function earnedMonth(){return monthShifts().filter(s=>s.status==='completed').reduce((a,s)=>a+s.amount,0)}
+function paidMonth(){return monthShifts().filter(s=>s.status==='completed'&&s.paid).reduce((a,s)=>a+(s.deposited??s.amount),0)}
+function pendingMonth(){return monthShifts().filter(s=>s.status==='completed'&&!s.paid).reduce((a,s)=>a+s.amount,0)}
+function hoursMonth(){return monthShifts().filter(s=>s.status==='completed').reduce((a,s)=>a+(s.hours||0),0)}
+function prevEarned(){
+  return 8640;
+}
+function inPeriod(s){
+  if(S.reportPeriod==='week') return s.date>='2026-12-14' && s.date<='2026-12-20';
+  if(S.reportPeriod==='pay') return s.date>='2026-12-01' && s.date<='2026-12-15';
+  if(S.reportPeriod==='custom') return s.date>=S.customFrom && s.date<=S.customTo;
+  return s.date.startsWith(MONTH);
+}
+function periodShifts(){return visibleShifts().filter(s=>s.status==='completed' && inPeriod(s))}
+function liveHours(){
+  const L=S.log;
+  return hoursOf(L.start,L.end,L.overnight);
+}
+function liveAmount(){
+  const t=typ(S.log.typeId);
+  const base=calcPay(t, liveHours(), S.log.days||1);
+  if(S.log.override!=='' && S.log.override!=null) return Number(S.log.override)||0;
+  return base;
+}
+function timerElapsed(){
+  if(!S.timer.running) return S.timer.elapsed;
+  return S.timer.elapsed + (Date.now()-S.timer.started)/1000;
+}
+function fmtElapsed(sec){
+  sec=Math.max(0,Math.floor(sec));
+  const h=Math.floor(sec/3600), m=Math.floor((sec%3600)/60), s=sec%60;
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+function toast(msg){S.toast=msg; clearTimeout(toast._t); toast._t=setTimeout(()=>{S.toast=''; render()},1800)}
+function needPro(){S.sheet={kind:'paywall'}; return false}
+function canAddEmp(){return isPro() || S.employers.length<2}
+function canAddType(){return isPro() || S.types.length<3}
+function canAddGoal(){return isPro() || S.goals.length<1}
+function allowedPay(pay){return isPro() || PAYS[pay]?.tier==='free'}
+
+function icon(name){
+  const p={
+    home:'<path d="M4 11.5 12 4l8 7.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1z"/>',
+    cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+    plus:'<path d="M12 5v14M5 12h14"/>',
+    chart:'<path d="M5 19V9M12 19V5M19 19v-7"/>',
+    gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>'
+  };
+  return `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p[name]}</svg>`;
+}
+
+function tabsHTML(){
+  const t=S.tab;
+  return `<nav class="tabs" aria-label="Moonlight tabs">
+    <button class="tb${t==='home'?' on':''}" data-a="tab" data-v="home" data-tour="tab-home">${icon('home')}<span>Home</span></button>
+    <button class="tb${t==='shifts'?' on':''}" data-a="tab" data-v="shifts" data-tour="tab-shifts">${icon('cal')}<span>Shifts</span></button>
+    <button class="tb log${t==='log'?' on':''}" data-a="tab" data-v="log" data-tour="tab-log">${icon('plus')}<span>Log</span></button>
+    <button class="tb${t==='reports'?' on':''}" data-a="tab" data-v="reports" data-tour="tab-reports">${icon('chart')}<span>Reports</span></button>
+    <button class="tb${t==='settings'?' on':''}" data-a="tab" data-v="settings" data-tour="tab-settings">${icon('gear')}<span>Settings</span></button>
+  </nav>`;
+}
+
+function shiftRow(s, tour){
+  const t=typ(s.typeId), e=emp(s.employerId);
+  const st = s.status==='planned'?'Planned':(s.paid?(s.deposited!=null && s.deposited<s.amount?'Short':'Paid'):'Unpaid');
+  const cls = st==='Paid'?'ok':st==='Short'||st==='Unpaid'?'warn':'';
+  return `<button class="r" data-a="openshift" data-v="${s.id}"${tour?` data-tour="${tour}"`:''}>
+    <span class="dotc" style="background:${t?t.color:'#999'}"></span>
+    <span class="grow"><span class="t">${esc(t?t.name:'Shift')}</span><span class="s">${esc(e?e.name:'')} · ${s.date} · ${s.start}–${s.end}</span></span>
+    <span><b>${money(s.amount)}</b><br><span class="pill ${cls}">${st}</span></span>
+  </button>`;
+}
+
+function renderHome(){
+  if(!S.setupComplete){
+    return `<div class="scr"><h1 class="lt">Welcome</h1><p class="sub">Set up Moonlight Shifts in a minute.</p>
+      <div class="card"><b>First-run setup</b><p class="mu" style="margin:6px 0 12px">Add your first employer and shift type, then log a shift.</p>
+      <button class="btn w" data-a="opensetup" data-tour="setup-begin">Get started</button></div></div>${tabsHTML()}`;
+  }
+  const up = visibleShifts().filter(s=>s.status==='planned').sort((a,b)=>a.date.localeCompare(b.date))[0]
+    || visibleShifts().filter(s=>s.date===TODAY)[0];
+  const goal = S.goals[0];
+  const earned = earnedMonth();
+  const pct = goal? Math.min(100, Math.round(earned/goal.amount*100)) : 0;
+  const delta = earned - prevEarned();
+  const recent = visibleShifts().filter(s=>s.status==='completed').sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
+  return `<div class="scr">
+    <h1 class="lt">Home</h1>
+    <p class="sub">Dr. Maya Chen · December 2026</p>
+    <div class="hero" data-tour="home-hero">
+      <div class="k">Earned this month</div>
+      <div class="n">${money(earned)}</div>
+      <div class="row3">
+        <div><span>Pending</span><b>${money(pendingMonth())}</b></div>
+        <div><span>Paid</span><b>${money(paidMonth())}</b></div>
+        <div><span>Hours</span><b>${hoursMonth().toFixed(1)}</b></div>
+      </div>
+      <div class="delta">${delta>=0?'+':''}${money(delta)} vs last month</div>
+    </div>
+    ${up?`<div class="card" data-tour="home-upcoming">
+      <div class="mu" style="font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase">${up.status==='planned'?'Upcoming planned shift':'Today'}</div>
+      <b style="display:block;margin:4px 0">${esc(typ(up.typeId)?.name||'Shift')}</b>
+      <div class="mu">${esc(emp(up.employerId)?.name||'')} · ${up.date} · ${up.start}–${up.end}</div>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <button class="btn" data-a="logplanned" data-v="${up.id}" data-tour="home-log">${up.status==='planned'?'Log shift':'Open shift'}</button>
+        ${isPro()?`<button class="btn alt" data-a="gotimer" data-tour="home-timer">Live Timer</button>`:`<button class="btn alt" data-a="profeat" data-tour="home-timer">Live Timer · Pro</button>`}
+      </div>
+    </div>`:''}
+    ${goal?`<div class="card" data-tour="home-goal">
+      <div class="mu" style="font-size:12px;font-weight:700">INCOME GOAL</div>
+      <b>${esc(goal.name)}</b>
+      <div class="mu">${money(earned)} of ${money(goal.amount)} · ${pct}%</div>
+      <div class="meter"><i style="width:${pct}%"></i></div>
+    </div>`:''}
+    <div class="qa">
+      <button data-a="tab" data-v="log" data-tour="qa-log">Log shift</button>
+      <button data-a="tab" data-v="shifts" data-tour="qa-schedule">Schedule</button>
+      <button data-a="gorecon" data-tour="qa-recon">Reconcile</button>
+      <button data-a="goexp" data-tour="qa-exp">Expenses</button>
+    </div>
+    <div class="sec">Recent shifts</div>
+    <div class="lg" data-tour="home-recent">${recent.map((s,i)=>shiftRow(s,i===0?'home-recent-1':null)).join('')||'<div class="r"><span class="mu">No shifts yet</span></div>'}</div>
+  </div>${tabsHTML()}`;
+}
+
+function monthDays(ym){
+  const [y,m]=ym.split('-').map(Number);
+  const first=new Date(y,m-1,1), start=first.getDay(), days=new Date(y,m,0).getDate();
+  const cells=[];
+  for(let i=0;i<start;i++) cells.push(null);
+  for(let d=1;d<=days;d++) cells.push(d);
+  return cells;
+}
+function ymd(ym,d){return ym+'-'+String(d).padStart(2,'0')}
+
+function filteredShifts(){
+  return visibleShifts().filter(s=>{
+    if(S.filterEmp!=='all' && s.employerId!==S.filterEmp) return false;
+    if(S.filterStatus==='paid' && !(s.status==='completed'&&s.paid)) return false;
+    if(S.filterStatus==='unpaid' && !(s.status==='completed'&&!s.paid)) return false;
+    if(S.filterStatus==='planned' && s.status!=='planned') return false;
+    if(S.q){
+      const blob=(typ(s.typeId)?.name||'')+' '+(emp(s.employerId)?.name||'')+' '+s.notes+' '+s.date;
+      if(!blob.toLowerCase().includes(S.q.toLowerCase())) return false;
+    }
+    return true;
+  });
+}
+
+function renderShifts(){
+  const planned = filteredShifts().filter(s=>s.status==='planned').sort((a,b)=>a.date.localeCompare(b.date));
+  const list = filteredShifts().filter(s=>s.status==='completed').sort((a,b)=>b.date.localeCompare(a.date));
+  const dayShifts = filteredShifts().filter(s=>s.date===S.calDay);
+  let body='';
+  if(S.shiftsView==='cal'){
+    const cells=monthDays(S.calMonth);
+    body=`<div class="card" data-tour="shifts-cal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <button class="back" data-a="month" data-v="-1">‹</button>
+        <b data-tour="shifts-month">December 2026</b>
+        <button class="back" data-a="month" data-v="1">›</button>
+      </div>
+      <div class="cal">${['S','M','T','W','T','F','S'].map(d=>`<div class="hdn">${d}</div>`).join('')}
+      ${cells.map(d=>{
+        if(!d) return '<div></div>';
+        const key=ymd(S.calMonth,d);
+        const dots=visibleShifts().filter(s=>s.date===key).slice(0,3).map(s=>`<i style="background:${typ(s.typeId)?.color||'#999'}"></i>`).join('');
+        return `<button class="${key===TODAY?'td':''}" data-a="calday" data-v="${key}" aria-pressed="${S.calDay===key}"><span>${d}</span><span class="dots">${dots}</span></button>`;
+      }).join('')}</div>
+    </div>
+    <div class="sec">${S.calDay}</div>
+    <div class="lg">${dayShifts.map((s,i)=>shiftRow(s,i===0?'shifts-item':null)).join('')||'<div class="r"><span class="mu">No shifts this day</span></div>'}</div>`;
+  } else {
+    body=`<div class="lg" data-tour="shifts-list">${list.map((s,i)=>shiftRow(s,i===0?'shifts-item':null)).join('')||'<div class="r"><span class="mu">No matching shifts</span></div>'}</div>`;
+  }
+  return `<div class="scr">
+    <h1 class="lt">Shifts</h1>
+    <div class="seg">
+      <button data-a="sview" data-v="cal" data-tour="shifts-view-cal" aria-pressed="${S.shiftsView==='cal'}">Calendar</button>
+      <button data-a="sview" data-v="list" data-tour="shifts-view-list" aria-pressed="${S.shiftsView==='list'}">List</button>
+    </div>
+    <input class="inp" id="q" data-bind="q" data-tour="shifts-search" placeholder="Search shifts" value="${esc(S.q)}">
+    <div class="chips" style="margin-top:10px">
+      <button class="chip${S.filterEmp==='all'?' on':''}" data-a="femp" data-v="all">All employers</button>
+      ${S.employers.map(e=>`<button class="chip${S.filterEmp===e.id?' on':''}" data-a="femp" data-v="${e.id}"${e.id==='e1'?' data-tour="shifts-filter-emp"':''}>${esc(e.name.split(' ')[0])}</button>`).join('')}
+    </div>
+    <div class="chips">
+      ${[['all','All'],['unpaid','Unpaid'],['paid','Paid'],['planned','Planned']].map(([k,l])=>`<button class="chip${S.filterStatus===k?' on':''}" data-a="fstat" data-v="${k}">${l}</button>`).join('')}
+    </div>
+    ${body}
+    <div class="sec">Scheduled / planned</div>
+    <div class="lg" data-tour="shifts-planned">${planned.map((s,i)=>`<div>
+      ${shiftRow(s)}
+      <div style="padding:0 14px 12px"><button class="btn w" data-a="logplanned" data-v="${s.id}"${i===0?' data-tour="shifts-log-planned"':''}>Log this shift</button></div>
+    </div>`).join('')||'<div class="r"><span class="mu">No planned shifts</span></div>'}</div>
+  </div>${tabsHTML()}`;
+}
+
+function payOptions(selected){
+  return Object.values(PAYS).map(p=>{
+    const locked = p.tier==='pro' && !isPro();
+    return `<option value="${p.id}" ${selected===p.id?'selected':''} ${locked?'disabled':''}>${p.name}${locked?' · Pro':''}</option>`;
+  }).join('');
+}
+
+function renderLog(){
+  if(S.logMode==='timer'){
+    const t=typ(S.timer.typeId), e=emp(S.timer.employerId);
+    const el=timerElapsed();
+    const hrs=el/3600;
+    const amt=calcPay(t, hrs, 1);
+    return `<div class="scr">
+      <button class="back" data-a="logmode" data-v="form">‹ Shift form</button>
+      <h1 class="lt">Live timer</h1>
+      <p class="sub">${esc(e?.name||'')} · ${esc(t?.name||'')}</p>
+      <div class="card timerface" data-tour="log-timer">
+        <div class="mu">Elapsed</div>
+        <div class="tt" id="tmr">${fmtElapsed(el)}</div>
+        <div class="mu">${hrs.toFixed(2)} h · ${money2(amt)}</div>
+      </div>
+      ${S.timer.running
+        ? `<button class="btn w" data-a="timerstop" data-tour="log-timer-stop">Stop &amp; save shift</button>`
+        : `<button class="btn w" data-a="timerstart" data-tour="log-timer-start">Start timer</button>`}
+      <button class="btn alt w" data-a="showlock" data-tour="log-lock" style="margin-top:8px">Preview Lock Screen</button>
+    </div>${tabsHTML()}`;
+  }
+  const L=S.log, t=typ(L.typeId);
+  const hrs=liveHours();
+  return `<div class="scr">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h1 class="lt">Log shift</h1>
+      ${isPro()?`<button class="chip" data-a="logmode" data-v="timer" data-tour="log-mode-timer">Timer</button>`:`<button class="chip" data-a="profeat" data-tour="log-mode-timer">Timer · Pro</button>`}
+    </div>
+    <label class="lbl">Employer</label>
+    <select class="inp" data-bind="log.employerId" data-tour="log-employer">${S.employers.map(e=>`<option value="${e.id}" ${L.employerId===e.id?'selected':''}>${esc(e.name)} · ${e.tax}</option>`).join('')}</select>
+    <label class="lbl">Shift type</label>
+    <div class="chips" data-tour="log-type">
+      ${visibleTypes().map(tp=>`<button class="chip${L.typeId===tp.id?' on':''}" data-a="logtype" data-v="${tp.id}" data-tour="log-type-${tp.id}"><span class="dotc" style="background:${tp.color};display:inline-block;margin-right:6px"></span>${esc(tp.name)}</button>`).join('')}
+    </div>
+    <div class="mu" style="margin:-4px 0 8px">${esc(payLabel(t))} · ${esc(PAYS[t?.pay]?.name||'')}</div>
+    <label class="lbl">Date</label>
+    <input class="inp" type="date" data-bind="log.date" value="${esc(L.date)}">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" data-tour="log-times">
+      <div><label class="lbl">Start</label><input class="inp" type="time" data-bind="log.start" value="${esc(L.start)}"></div>
+      <div><label class="lbl">End</label><input class="inp" type="time" data-bind="log.end" value="${esc(L.end)}"></div>
+    </div>
+    <button class="r" data-a="overnight" data-tour="log-overnight" style="margin-top:8px;border:1px solid var(--line);border-radius:12px">
+      <span class="grow"><span class="t">Overnight</span><span class="s">Auto-on when end is before start</span></span>
+      <span class="sw" aria-checked="${!!L.overnight}"></span>
+    </button>
+    <div class="preview" data-tour="log-preview">
+      <div class="mu">Live pay preview · ${hrs.toFixed(2)} hours</div>
+      <b>${money2(liveAmount())}</b>
+      <div class="mu">${esc(PAYS[t?.pay]?.name||'')} calculation</div>
+    </div>
+    <label class="lbl">Amount override (optional)</label>
+    <input class="inp" inputmode="decimal" data-bind="log.override" data-tour="log-override" placeholder="Leave blank to use calculated pay" value="${esc(L.override)}">
+    <label class="lbl">Notes</label>
+    <input class="inp" data-bind="log.notes" value="${esc(L.notes)}" placeholder="Optional notes">
+    <label class="lbl">Status</label>
+    <div class="seg">
+      <button data-a="logstatus" data-v="completed" data-tour="log-status-completed" aria-pressed="${L.status==='completed'}">Completed</button>
+      <button data-a="logstatus" data-v="planned" data-tour="log-status-planned" aria-pressed="${L.status==='planned'}">Planned</button>
+    </div>
+    <button class="btn w" data-a="savelog" data-tour="log-save">Save shift</button>
+  </div>${tabsHTML()}`;
+}
+
+function barRows(map, total){
+  const max=Math.max(1,...Object.values(map));
+  return Object.entries(map).map(([k,v])=>`<div class="row"><span>${esc(k)}</span><div class="meter"><i style="width:${Math.round(v/max*100)}%"></i></div><b>${money(v)}</b></div>`).join('') || '<p class="mu">No completed shifts in this period.</p>';
+}
+
+function renderReports(){
+  if(S.screen==='recon'){
+    const rows=visibleShifts().filter(s=>s.status==='completed');
+    return `<div class="scr notabs">
+      <button class="back" data-a="screen" data-v="">‹ Reports</button>
+      <h1 class="lt">Pay reconciliation</h1>
+      <p class="sub">Expected vs deposited. Short paychecks stay flagged.</p>
+      <div class="lg" data-tour="reports-recon">${rows.map(s=>{
+        const short=s.paid && s.deposited!=null && s.deposited<s.amount;
+        return `<button class="r" data-a="openshift" data-v="${s.id}" data-tour="${s.id==='s5'?'recon-shift':''}">
+          <span class="grow"><span class="t">${esc(typ(s.typeId)?.name||'')}</span><span class="s">${s.date} · expected ${money(s.amount)}${s.deposited!=null?' · deposited '+money(s.deposited):''}</span></span>
+          <span class="pill ${short?'bad':s.paid?'ok':'warn'}">${short?'Short':s.paid?'Paid':'Unpaid'}</span>
+        </button>`;
+      }).join('')}</div>
+    </div>`;
+  }
+  if(S.screen==='expenses'){
+    const miles=S.expenses.filter(x=>x.kind==='mileage').reduce((a,x)=>a+x.miles,0);
+    const ded=S.expenses.reduce((a,x)=>a+x.amount,0);
+    const w2=periodShifts().filter(s=>emp(s.employerId)?.tax==='W-2').reduce((a,s)=>a+s.amount,0);
+    const n1099=periodShifts().filter(s=>emp(s.employerId)?.tax==='1099').reduce((a,s)=>a+s.amount,0);
+    return `<div class="scr notabs">
+      <button class="back" data-a="screen" data-v="">‹ Reports</button>
+      <h1 class="lt">Deductions &amp; tax</h1>
+      <div class="card" data-tour="reports-mileage">
+        <div class="mu">Mileage · IRS standard rate ${money2(IRS)}/mi</div>
+        <b>${miles} mi · ${money2(miles*IRS)}</b>
+      </div>
+      <div class="lg">${S.expenses.map(x=>`<div class="r"><span class="grow"><span class="t">${esc(x.note)}</span><span class="s">${x.date}${x.kind==='mileage'?' · '+x.miles+' mi':''}</span></span><b>${money2(x.amount)}</b></div>`).join('')}</div>
+      <button class="btn w" data-a="addexp" data-tour="exp-mileage">Log mileage or expense</button>
+      <div class="card" data-tour="reports-tax" style="margin-top:12px">
+        <div class="mu">1099 vs W-2 · this period</div>
+        <div>1099 ${money(n1099)}</div>
+        <div>W-2 ${money(w2)}</div>
+        <div class="mu" style="margin-top:6px">Deductible total ${money2(ded)} · quarterly set-aside is a planning estimate only.</div>
+      </div>
+    </div>`;
+  }
+  const ps=periodShifts();
+  const total=ps.reduce((a,s)=>a+s.amount,0);
+  const hours=ps.reduce((a,s)=>a+(s.hours||0),0);
+  const byEmp={}, byType={};
+  ps.forEach(s=>{
+    const en=emp(s.employerId)?.name||'Unknown', tn=typ(s.typeId)?.name||'Unknown';
+    byEmp[en]=(byEmp[en]||0)+s.amount; byType[tn]=(byType[tn]||0)+s.amount;
+  });
+  const goal=S.goals[0];
+  const earned=earnedMonth();
+  return `<div class="scr">
+    <h1 class="lt">Reports</h1>
+    <div class="seg" data-tour="reports-period">
+      ${[['week','Week'],['month','Month'],['pay','Pay period'],['custom','Custom']].map(([k,l])=>`<button data-a="period" data-v="${k}" data-tour="reports-period-${k}" aria-pressed="${S.reportPeriod===k}">${l}</button>`).join('')}
+    </div>
+    ${S.reportPeriod==='custom'?`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px"><input class="inp" type="date" data-bind="customFrom" value="${S.customFrom}"><input class="inp" type="date" data-bind="customTo" value="${S.customTo}"></div>`:''}
+    <div class="card" data-tour="reports-total">
+      <div class="mu">Total earnings</div>
+      <div style="font-size:32px;font-weight:800">${money(total)}</div>
+      <div class="mu">${hours.toFixed(1)} hours · ${ps.length} shifts</div>
+    </div>
+    <div class="sec">By employer</div>
+    <div class="card bars" data-tour="reports-bars">${barRows(byEmp,total)}</div>
+    <div class="sec">By shift type</div>
+    <div class="card bars">${barRows(byType,total)}</div>
+    <div class="card" data-tour="reports-goal">
+      <div class="mu">Income goal</div>
+      ${goal?`<b>${esc(goal.name)}</b><div class="mu">${money(earned)} of ${money(goal.amount)}</div><div class="meter"><i style="width:${Math.min(100,Math.round(earned/goal.amount*100))}%"></i></div>`:'<p class="mu">No goal yet.</p>'}
+      <button class="btn alt w" data-a="editgoal" data-tour="reports-goal-edit" style="margin-top:10px">${goal?'Edit goal':'Add goal'}</button>
+    </div>
+    <div class="lg">
+      <button class="r" data-a="gorecon" data-tour="reports-recon-link"><span class="grow"><span class="t">Pay reconciliation</span><span class="s">${isPro()?'Expected vs deposited':'Pro'}</span></span></button>
+      <button class="r" data-a="goexp" data-tour="reports-exp-link"><span class="grow"><span class="t">Deductions, mileage &amp; tax</span><span class="s">${isPro()?'1099 vs W-2 summary':'Pro'}</span></span></button>
+      <button class="r" data-a="openexport" data-tour="reports-export"><span class="grow"><span class="t">Export</span><span class="s">CSV, PDF, 1099 summary</span></span></button>
+    </div>
+  </div>${tabsHTML()}`;
+}
+
+function renderSettings(){
+  if(S.screen==='employers'){
+    return `<div class="scr notabs"><button class="back" data-a="screen" data-v="">‹ Settings</button><h1 class="lt">Employers</h1>
+      <div class="lg" data-tour="settings-employers">${S.employers.map(e=>`<button class="r" data-a="editemp" data-v="${e.id}"><span class="grow"><span class="t">${esc(e.name)}</span><span class="s">${e.tax}</span></span></button>`).join('')}</div>
+      <button class="btn w" data-a="addemp" data-tour="emp-add">Add employer</button>
+      <p class="mu" style="margin-top:8px">${isPro()?'Unlimited employers on Pro.':'Free includes 2 employers.'}</p></div>`;
+  }
+  if(S.screen==='types'){
+    return `<div class="scr notabs"><button class="back" data-a="screen" data-v="">‹ Settings</button><h1 class="lt">Shift types</h1>
+      <div class="lg" data-tour="settings-types">${visibleTypes().map(t=>`<button class="r" data-a="edittype" data-v="${t.id}"><span class="dotc" style="background:${t.color}"></span><span class="grow"><span class="t">${esc(t.name)}</span><span class="s">${esc(PAYS[t.pay]?.name||'')} · ${esc(payLabel(t))}</span></span></button>`).join('')}</div>
+      <button class="btn w" data-a="addtype" data-tour="type-add">Add shift type</button>
+      <p class="mu" style="margin-top:8px">${isPro()?'All 6 pay structures.':'Free includes 3 shift types and Flat, Hourly, Day rate.'}</p></div>`;
+  }
+  if(S.screen==='creds' && isPro()){
+    return `<div class="scr notabs"><button class="back" data-a="screen" data-v="">‹ Settings</button><h1 class="lt">Credentials &amp; CME</h1>
+      <div class="lg" data-tour="settings-creds">${S.creds.map(c=>`<button class="r" data-a="opencred" data-v="${c.id}" data-tour="${c.id==='c2'?'cred-dea':''}">
+        <span class="grow"><span class="t">${esc(c.name)}</span><span class="s">Expires ${c.expires}${c.need?` · ${c.hours}/${c.need} hours`:''}</span></span>
+        <span class="pill ${c.status==='current'?'ok':c.status==='soon'?'warn':'bad'}">${c.status==='current'?'Current':c.status==='soon'?'Renew soon':'Expired'}</span>
+      </button>`).join('')}</div></div>`;
+  }
+  if(S.screen==='calsync' && isPro()){
+    return `<div class="scr notabs"><button class="back" data-a="screen" data-v="">‹ Settings</button><h1 class="lt">Calendar sync</h1>
+      <p class="sub">Preview import from Amion, QGenda, or iCal. Sample only.</p>
+      <div class="lg" data-tour="settings-cal">
+        <button class="r" data-a="sync" data-v="amion" data-tour="cal-amion"><span class="grow"><span class="t">Amion</span><span class="s">${S.calSync.amion?'Connected':'Not connected'}</span></span></button>
+        <button class="r" data-a="sync" data-v="qgenda" data-tour="cal-qgenda"><span class="grow"><span class="t">QGenda</span><span class="s">${S.calSync.qgenda?'Connected':'Not connected'}</span></span></button>
+        <button class="r" data-a="sync" data-v="ical" data-tour="cal-ical"><span class="grow"><span class="t">iCal</span><span class="s">${S.calSync.ical?'Connected':'Not connected'}</span></span></button>
+      </div>
+      <button class="btn w" data-a="importcal" data-tour="cal-import">${S.calSync.imported?'Imported 2 sample shifts':'Import preview'}</button>
+      ${S.calSync.imported?'<p class="mu" style="margin-top:8px">Added planned ER Night Shift and Urgent Care Clinic from the sample feed.</p>':''}
+    </div>`;
+  }
+  if(S.screen==='reminders'){
+    return `<div class="scr notabs"><button class="back" data-a="screen" data-v="">‹ Settings</button><h1 class="lt">Shift reminders</h1>
+      <p class="sub">Included on Free and Pro.</p>
+      <div class="lg" data-tour="settings-reminders">
+        <button class="r" data-a="remind" data-v="before"><span class="grow"><span class="t">Before shift</span><span class="s">Nudge 1 hour prior</span></span><span class="sw" aria-checked="${S.reminders.before}"></span></button>
+        <button class="r" data-a="remind" data-v="after"><span class="grow"><span class="t">After shift</span><span class="s">Remind to log pay</span></span><span class="sw" aria-checked="${S.reminders.after}"></span></button>
+      </div></div>`;
+  }
+  return `<div class="scr">
+    <h1 class="lt">Settings</h1>
+    <p class="sub">Dr. Maya Chen · Emergency Medicine</p>
+    <div class="card" data-tour="settings-plan">
+      <div class="mu">Account &amp; plan</div>
+      <b>${isPro()?'Moonlight Pro':'Moonlight Free'}</b>
+      <p class="mu" style="margin:6px 0 10px">${isPro()?'Unlimited employers, Pro pay structures, timer, reconciliation, tax, credentials, and calendar sync.':'2 employers · 3 shift types · 1 goal · Flat, Hourly, Day rate · reminders · CSV'}</p>
+      <button class="btn w" data-a="openpaywall" data-tour="settings-paywall">${isPro()?'View Pro benefits':'Upgrade to Pro'}</button>
+      <button class="btn alt w" data-a="restore" data-tour="paywall-restore" style="margin-top:8px">Restore purchases</button>
+    </div>
+    <div class="lg">
+      <button class="r" data-a="screen" data-v="employers" data-tour="settings-emp-link"><span class="grow"><span class="t">Employers</span><span class="s">${S.employers.length} saved</span></span></button>
+      <button class="r" data-a="screen" data-v="types" data-tour="settings-type-link"><span class="grow"><span class="t">Shift types</span><span class="s">${visibleTypes().length} saved</span></span></button>
+      <button class="r" data-a="gocreds" data-tour="settings-creds-link"><span class="grow"><span class="t">Credentials &amp; CME</span><span class="s">${isPro()?'Renewal badges':'Pro'}</span></span></button>
+      <button class="r" data-a="gocal" data-tour="settings-cal-link"><span class="grow"><span class="t">Calendar sync</span><span class="s">Amion, QGenda, iCal · ${isPro()?'Connected · Pro':'Pro feature'}</span></span></button>
+      <button class="r" data-a="screen" data-v="reminders" data-tour="settings-reminders-link"><span class="grow"><span class="t">Shift reminders</span><span class="s">Before and after · Free</span></span></button>
+      <button class="r" data-a="opensetup" data-tour="settings-setup"><span class="grow"><span class="t">First-run setup</span><span class="s">Employer and first shift type</span></span></button>
+      <button class="r" data-a="resetsample" data-tour="settings-reset"><span class="grow"><span class="t">Reset sample data</span><span class="s">Restore Dr. Chen’s December</span></span></button>
+    </div>
+  </div>${tabsHTML()}`;
+}
+
+function renderSetup(){
+  const d=S.setupDraft;
+  if(S.setupStep===0){
+    return `<div class="scr notabs"><h1 class="lt">Set up Moonlight</h1><p class="sub">A short first-run for new clinicians.</p>
+      <div class="card"><b>Track moonlighting pay without a spreadsheet.</b><p class="mu">Add where you work, then the shifts you pick up.</p></div>
+      <button class="btn w" data-a="setupnext" data-tour="setup-begin">Get started</button></div>`;
+  }
+  if(S.setupStep===1){
+    return `<div class="scr notabs"><button class="back" data-a="setupback">‹ Back</button><h1 class="lt">First employer</h1>
+      <label class="lbl">Name</label><input class="inp" data-bind="setupDraft.emp" data-tour="setup-emp-name" value="${esc(d.emp)}" placeholder="Memorial Hermann ER">
+      <label class="lbl">Tax form</label>
+      <div class="seg"><button data-a="setuptax" data-v="1099" aria-pressed="${d.tax==='1099'}">1099</button><button data-a="setuptax" data-v="W-2" aria-pressed="${d.tax==='W-2'}">W-2</button></div>
+      <button class="btn w" data-a="setupsaveemp" data-tour="setup-emp-save">Save employer</button></div>`;
+  }
+  if(S.setupStep===2){
+    return `<div class="scr notabs"><button class="back" data-a="setupback">‹ Back</button><h1 class="lt">First shift type</h1>
+      <label class="lbl">Name</label><input class="inp" data-bind="setupDraft.type" data-tour="setup-type-name" value="${esc(d.type)}" placeholder="ER Night Shift">
+      <label class="lbl">Pay structure</label>
+      <div class="chips" data-tour="setup-pay">${['flat','hourly','day'].map(p=>`<button class="chip${d.pay===p?' on':''}" data-a="setuppay" data-v="${p}" data-tour="setup-pay-${p}">${PAYS[p].name}</button>`).join('')}</div>
+      <label class="lbl">Rate</label><input class="inp" data-bind="setupDraft.rate" value="${esc(d.rate)}" inputmode="decimal">
+      <button class="btn w" data-a="setupsavetype" data-tour="setup-type-save">Save shift type</button></div>`;
+  }
+  return `<div class="scr notabs"><h1 class="lt">You’re ready</h1><p class="sub">Employer and shift type are saved on this demo phone.</p>
+    <button class="btn w" data-a="setupdone" data-tour="setup-done">Go to Home</button></div>`;
+}
+
+function sheetHTML(){
+  const sh=S.sheet; if(!sh) return '';
+  if(sh.kind==='paywall'){
+    return `<div class="ov" data-a="closesh"><div class="sheet" data-a="noop">
+      <div class="shd"><h2>Moonlight Pro</h2><button class="x" data-a="closesh">×</button></div>
+      <p class="mu">Unlock the tools clinicians use after the shift is logged.</p>
+      <div class="ben" data-tour="paywall-benefits">${PRO_BENEFITS.map(b=>`<div>${esc(b)}</div>`).join('')}</div>
+      <button class="planopt" data-a="payplan" data-v="monthly" aria-pressed="${S.payPlan==='monthly'}"><span><b>Monthly</b><br><span class="mu">Sample $9.99 / month</span></span></button>
+      <button class="planopt" data-a="payplan" data-v="annual" aria-pressed="${S.payPlan==='annual'}"><span><b>Annual</b><br><span class="mu">Sample $79.99 / year</span></span></button>
+      <button class="btn w gold" data-a="upgrade" data-tour="paywall-upgrade">Upgrade to Pro (Demo)</button>
+      <button class="btn alt w" data-a="restore" data-tour="paywall-restore" style="margin-top:8px">Restore purchases</button>
+    </div></div>`;
+  }
+  if(sh.kind==='shift'){
+    const s=shift(sh.id); if(!s) return '';
+    const t=typ(s.typeId);
+    return `<div class="ov" data-a="closesh"><div class="sheet" data-a="noop">
+      <div class="shd"><h2>${esc(t?.name||'Shift')}</h2><button class="x" data-a="closesh">×</button></div>
+      <p class="mu">${esc(emp(s.employerId)?.name||'')} · ${s.date} · ${s.start}–${s.end}${s.overnight?' · overnight':''}</p>
+      <p><b>${money(s.amount)}</b> · ${esc(PAYS[t?.pay]?.name||'')}</p>
+      <label class="lbl">Override amount</label>
+      <input class="inp" id="ovamt" data-tour="shift-override" inputmode="decimal" value="${esc(S.ovAmt!==''?S.ovAmt:s.amount)}">
+      <label class="lbl">Actual paycheck deposited</label>
+      <input class="inp" id="depamt" data-tour="recon-actual" inputmode="decimal" value="${esc(S.depAmt!==''?S.depAmt:(s.deposited??''))}" placeholder="Leave blank if unpaid">
+      <button class="btn w" data-a="saveshift" data-v="${s.id}" data-tour="shift-save" style="margin-top:12px">Save changes</button>
+      <button class="btn alt w" data-a="markpaid" data-v="${s.id}" data-tour="shift-mark-paid" style="margin-top:8px">${s.paid?'Update paid amount':'Mark paid'}</button>
+      ${s.paid && s.deposited!=null && s.deposited<s.amount?`<div class="card" data-tour="recon-flag" style="margin-top:12px"><span class="pill bad">Short paycheck</span><p>Variance ${money(s.deposited-s.amount)}. Expected ${money(s.amount)}, deposited ${money(s.deposited)}.</p></div>`:`<div data-tour="recon-flag" class="mu" style="margin-top:10px">Save an actual amount below expected pay to flag a short paycheck.</div>`}
+    </div></div>`;
+  }
+  if(sh.kind==='export'){
+    return `<div class="ov" data-a="closesh"><div class="sheet" data-a="noop">
+      <div class="shd"><h2>Export</h2><button class="x" data-a="closesh">×</button></div>
+      <button class="r" data-a="doexport" data-v="csv" data-tour="export-csv"><span class="grow"><span class="t">CSV</span><span class="s">Included on Free</span></span></button>
+      <button class="r" data-a="doexport" data-v="pdf" data-tour="export-pdf"><span class="grow"><span class="t">PDF</span><span class="s">${isPro()?'Pro report':'Pro'}</span></span></button>
+      <button class="r" data-a="doexport" data-v="1099" data-tour="export-1099"><span class="grow"><span class="t">1099 vs W-2 summary</span><span class="s">${isPro()?'Year-end packet':'Pro'}</span></span></button>
+    </div></div>`;
+  }
+  if(sh.kind==='goal'){
+    const g=S.goals[0]||{name:'December moonlighting',amount:12000};
+    return `<div class="ov" data-a="closesh"><div class="sheet" data-a="noop">
+      <div class="shd"><h2>Income goal</h2><button class="x" data-a="closesh">×</button></div>
+      <label class="lbl">Name</label><input class="inp" id="gname" value="${esc(S.goalName||g.name)}">
+      <label class="lbl">Amount</label><input class="inp" id="gamt" inputmode="decimal" value="${esc(S.goalAmt!==''?S.goalAmt:g.amount)}">
+      <button class="btn w" data-a="savegoal" data-tour="goal-save" style="margin-top:12px">Save goal</button>
+    </div></div>`;
+  }
+  if(sh.kind==='expense'){
+    return `<div class="ov" data-a="closesh"><div class="sheet" data-a="noop">
+      <div class="shd"><h2>Log mileage</h2><button class="x" data-a="closesh">×</button></div>
+      <label class="lbl">Miles</label><input class="inp" id="xmiles" data-tour="exp-miles" inputmode="decimal" value="${esc(S.expMiles)}">
+      <p class="mu">IRS standard rate ${money2(IRS)}/mi · sample ${money2((Number(S.expMiles)||0)*IRS)}</p>
+      <label class="lbl">Note</label><input class="inp" id="xnote" value="${esc(S.expNote)}">
+      <button class="btn w" data-a="saveexp" data-tour="exp-save" style="margin-top:12px">Save mileage</button>
+    </div></div>`;
+  }
+  if(sh.kind==='cred'){
+    const c=S.creds.find(x=>x.id===sh.id); if(!c) return '';
+    return `<div class="ov" data-a="closesh"><div class="sheet" data-a="noop">
+      <div class="shd"><h2>${esc(c.name)}</h2><button class="x" data-a="closesh">×</button></div>
+      <p>Expires ${c.expires}</p>
+      <p class="pill ${c.status==='current'?'ok':c.status==='soon'?'warn':'bad'}">${c.status}</p>
+      <button class="btn w" data-a="credremind" data-tour="cred-remind" style="margin-top:12px">Remind me 30 days before</button>
+    </div></div>`;
+  }
+  if(sh.kind==='emp'){
+    const e=sh.id?emp(sh.id):{name:'',tax:'1099'};
+    return `<div class="ov" data-a="closesh"><div class="sheet" data-a="noop">
+      <div class="shd"><h2>${sh.id?'Edit employer':'Add employer'}</h2><button class="x" data-a="closesh">×</button></div>
+      <label class="lbl">Name</label><input class="inp" id="ename" value="${esc(S.empName||e.name)}">
+      <label class="lbl">Tax</label>
+      <select class="inp" id="etax"><option ${(S.empTax||e.tax)==='1099'?'selected':''}>1099</option><option ${(S.empTax||e.tax)==='W-2'?'selected':''}>W-2</option></select>
+      <button class="btn w" data-a="saveemp" data-v="${sh.id||''}" style="margin-top:12px">Save</button>
+    </div></div>`;
+  }
+  if(sh.kind==='type'){
+    const t=sh.id?typ(sh.id):{name:'',pay:'hourly',rate:150,color:COLORS[0],cap:1600,flat:400,rate2:220,tierHours:8};
+    return `<div class="ov" data-a="closesh"><div class="sheet" data-a="noop">
+      <div class="shd"><h2>${sh.id?'Edit shift type':'Add shift type'}</h2><button class="x" data-a="closesh">×</button></div>
+      <label class="lbl">Name</label><input class="inp" id="tname" value="${esc(S.typeName||t.name)}">
+      <label class="lbl">Pay structure</label>
+      <select class="inp" id="tpay">${payOptions(S.typePay||t.pay)}</select>
+      <label class="lbl">Rate</label><input class="inp" id="trate" value="${esc(S.typeRate!==''&&S.typeRate!=null?S.typeRate:t.rate)}">
+      <label class="lbl">Color</label>
+      <div class="chips">${COLORS.map(c=>`<button class="chip" data-a="pickcolor" data-v="${c}" style="background:${c};width:28px;height:28px;padding:0;border-radius:50%"></button>`).join('')}</div>
+      <button class="btn w" data-a="savetype" data-v="${sh.id||''}" style="margin-top:12px">Save</button>
+    </div></div>`;
+  }
+  return '';
+}
+
+function renderApp(){
+  const phone=document.getElementById('phone');
+  phone.classList.toggle('dk', S.theme==='dark');
+  document.documentElement.setAttribute('data-theme', S.theme);
+  let html='';
+  if(S.screen==='setup') html=renderSetup();
+  else if(S.tab==='home') html=renderHome();
+  else if(S.tab==='shifts') html=renderShifts();
+  else if(S.tab==='log') html=renderLog();
+  else if(S.tab==='reports') html=renderReports();
+  else html=renderSettings();
+  html += sheetHTML();
+  if(S.lock){
+    const el=timerElapsed();
+    html += `<div class="lock" data-a="hidelock">
+      <div>Saturday, December 19</div>
+      <div class="lk-time">9:41</div>
+      <button class="livepill" data-a="hidelock" data-tour="log-lock-pill"><b>Moonlight Shifts</b><br>Live timer · ${fmtElapsed(el)}</button>
+      <p style="margin-top:auto;opacity:.7">Tap to return</p>
+    </div>`;
+  }
+  if(S.toast) html += `<div class="toast">${esc(S.toast)}</div>`;
+  document.getElementById('app').innerHTML=html;
+}
+
+function goTab(tab){S.tab=tab; S.screen=null; S.sheet=null; S.lock=false; if(tab==='log' && !S.log) S.log=defaultLog()}
+function setPlan(p){
+  S.plan=p;
+  if(p==='free'){
+    if(S.screen==='creds'||S.screen==='calsync'||S.screen==='recon'||S.screen==='expenses'||S.logMode==='timer'){S.screen=null; S.logMode='form'}
+    const ids=visibleTypeIds();
+    if(S.log && !ids.has(S.log.typeId)) S.log.typeId=visibleTypes()[0]?.id||S.log.typeId;
+  }
+}
+
+const A = {
+  tab(v){goTab(v)},
+  sview(v){S.shiftsView=v},
+  month(v){ /* demo stays in December 2026 */ },
+  calday(v){S.calDay=v},
+  femp(v){S.filterEmp=v},
+  fstat(v){S.filterStatus=v},
+  openshift(v){
+    const s=shift(v);
+    S.sheet={kind:'shift', id:v};
+    if(s){ S.ovAmt=String(s.amount); S.depAmt=s.deposited==null?'':String(s.deposited); }
+  },
+  closesh(){S.sheet=null},
+  noop(){return false},
+  logtype(v){S.log.typeId=v; const t=typ(v); if(t) S.log.employerId=t.employerId||S.log.employerId},
+  overnight(){S.log.overnight=!S.log.overnight},
+  logstatus(v){S.log.status=v},
+  logmode(v){ if(v==='timer' && !isPro()) return needPro(); S.logMode=v; S.screen=null },
+  gotimer(){ if(!isPro()) return needPro(); goTab('log'); S.logMode='timer' },
+  timerstart(){ if(!isPro()) return needPro(); S.timer.running=true; S.timer.started=Date.now(); },
+  timerstop(){
+    const t=typ(S.timer.typeId), hrs=timerElapsed()/3600;
+    S.shifts.unshift({id:uid(), employerId:S.timer.employerId, typeId:S.timer.typeId, date:TODAY, start:'19:00', end:'07:00', overnight:true, hours:hrs, amount:calcPay(t,hrs,1), status:'completed', paid:false, deposited:null, notes:'Logged from timer'});
+    S.timer={running:false, started:0, elapsed:0, employerId:'e1', typeId:'t1'};
+    S.logMode='form'; goTab('home'); toast('Timer shift saved');
+  },
+  showlock(){S.lock=true},
+  hidelock(){S.lock=false},
+  savelog(){
+    const L=S.log, t=typ(L.typeId); if(!t) return;
+    const hours=liveHours();
+    const amount=liveAmount();
+    S.shifts.unshift({id:uid(), employerId:L.employerId, typeId:L.typeId, date:L.date, start:L.start, end:L.end, overnight:!!L.overnight||parseHM(L.end)<=parseHM(L.start), hours, amount, status:L.status, paid:false, deposited:null, notes:L.notes||''});
+    S.log=defaultLog();
+    toast(L.status==='planned'?'Planned shift saved':'Shift saved');
+    goTab(L.status==='planned'?'shifts':'home');
+  },
+  logplanned(v){
+    const s=shift(v); if(!s) return;
+    if(s.status==='planned'){
+      s.status='completed'; s.paid=false; toast('Planned shift logged');
+    } else S.sheet={kind:'shift', id:v};
+  },
+  saveshift(v){
+    const s=shift(v); if(!s) return;
+    const ov=document.getElementById('ovamt'); const dep=document.getElementById('depamt');
+    const ovVal = ov ? ov.value : S.ovAmt;
+    const depVal = dep ? dep.value : S.depAmt;
+    if(ovVal!=='' && ovVal!=null) s.amount=Number(ovVal)||s.amount;
+    if(depVal!=='' && depVal!=null){ s.deposited=Number(depVal); s.paid=true; }
+    S.ovAmt=String(s.amount); S.depAmt=s.deposited==null?'':String(s.deposited);
+    S.sheet=null; toast('Shift updated');
+  },
+  markpaid(v){
+    const s=shift(v); if(!s) return;
+    const dep=document.getElementById('depamt');
+    const depVal = dep ? dep.value : S.depAmt;
+    s.paid=true; s.deposited = depVal!=='' && depVal!=null ? Number(depVal) : s.amount;
+    S.depAmt=String(s.deposited);
+    toast(s.deposited<s.amount?'Short paycheck flagged':'Marked paid');
+  },
+  period(v){S.reportPeriod=v},
+  gorecon(){ if(!isPro()) return needPro(); S.tab='reports'; S.screen='recon'; S.sheet=null },
+  goexp(){ if(!isPro()) return needPro(); S.tab='reports'; S.screen='expenses'; S.sheet=null },
+  gocreds(){ if(!isPro()) return needPro(); S.tab='settings'; S.screen='creds'; S.sheet=null },
+  gocal(){ if(!isPro()) return needPro(); S.tab='settings'; S.screen='calsync'; S.sheet=null },
+  screen(v){S.screen=v||null; S.sheet=null},
+  profeat(){return needPro()},
+  openpaywall(){S.sheet={kind:'paywall'}},
+  payplan(v){S.payPlan=v},
+  upgrade(){S.plan='pro'; S.sheet=null; toast('Moonlight Pro unlocked for this demo')},
+  restore(){S.plan='pro'; S.sheet=null; toast('Purchases restored · Pro is on')},
+  openexport(){S.sheet={kind:'export'}},
+  doexport(v){
+    if(v!=='csv' && !isPro()) return needPro();
+    S.sheet=null; toast(v==='csv'?'CSV export ready (demo)':v==='pdf'?'PDF export ready (demo)':'1099 vs W-2 summary ready (demo)');
+  },
+  editgoal(){
+    if(!S.goals.length && !canAddGoal()) return needPro();
+    const g=S.goals[0]||{name:'December moonlighting', amount:12000};
+    S.goalName=g.name; S.goalAmt=String(g.amount);
+    S.sheet={kind:'goal'};
+  },
+  savegoal(){
+    const nameEl=document.getElementById('gname'); const amtEl=document.getElementById('gamt');
+    const name=(nameEl?nameEl.value:S.goalName)||'Goal';
+    const amount=Number(amtEl?amtEl.value:S.goalAmt)||0;
+    S.goalName=name; S.goalAmt=String(amount);
+    if(S.goals[0]){S.goals[0].name=name; S.goals[0].amount=amount}
+    else S.goals.push({id:uid(), name, amount, month:MONTH});
+    S.sheet=null; toast('Goal saved');
+  },
+  addexp(){ S.expMiles=28; S.expNote='Bayou City Urgent Care'; S.sheet={kind:'expense'}; },
+  saveexp(){
+    const milesEl=document.getElementById('xmiles'); const noteEl=document.getElementById('xnote');
+    const miles=Number(milesEl?milesEl.value:S.expMiles)||0;
+    const note=(noteEl?noteEl.value:S.expNote)||'Mileage';
+    S.expMiles=miles; S.expNote=note;
+    S.expenses.unshift({id:uid(), kind:'mileage', miles, amount:miles*IRS, note, date:TODAY});
+    S.sheet=null; toast('Mileage saved');
+  },
+  opencred(v){S.sheet={kind:'cred', id:v}},
+  credremind(){S.sheet=null; toast('Renewal reminder set')},
+  sync(v){S.calSync[v]=true; toast(v+' connected in this demo')},
+  importcal(){
+    if(!S.calSync.imported){
+      S.shifts.push({id:uid(), employerId:'e1', typeId:'t1', date:'2026-12-27', start:'19:00', end:'07:00', overnight:true, hours:12, amount:2220, status:'planned', paid:false, deposited:null, notes:'Imported from Amion'});
+      S.shifts.push({id:uid(), employerId:'e2', typeId:'t5', date:'2026-12-28', start:'09:00', end:'17:00', overnight:false, hours:8, amount:960, status:'planned', paid:false, deposited:null, notes:'Imported from iCal'});
+      S.calSync.imported=true; S.calSync.amion=true;
+    }
+    toast('Sample schedule imported');
+  },
+  remind(v){S.reminders[v]=!S.reminders[v]},
+  opensetup(){S.screen='setup'; S.setupStep=0; S.sheet=null; S.tab='settings'},
+  setupnext(){S.setupStep=1; if(!S.setupDraft.emp) S.setupDraft.emp='Memorial Hermann ER'},
+  setupback(){S.setupStep=Math.max(0,S.setupStep-1)},
+  setuptax(v){S.setupDraft.tax=v},
+  setuppay(v){S.setupDraft.pay=v},
+  setupsaveemp(){
+    const name=S.setupDraft.emp.trim()||'Memorial Hermann ER';
+    S.employers=[{id:'e1', name, tax:S.setupDraft.tax||'1099'}];
+    S.setupStep=2; if(!S.setupDraft.type) S.setupDraft.type='ER Night Shift';
+  },
+  setupsavetype(){
+    const name=S.setupDraft.type.trim()||'ER Night Shift';
+    S.types=[{id:'t1', name, color:S.setupDraft.color, pay:S.setupDraft.pay, rate:Number(S.setupDraft.rate)||185, employerId:'e1'}];
+    S.setupStep=3;
+  },
+  setupdone(){S.setupComplete=true; S.screen=null; S.tab='home'; if(!S.goals.length) S.goals=[{id:'g1', name:'December moonlighting', amount:12000, month:MONTH}]; toast('Setup complete')},
+  addemp(){ if(!canAddEmp()) return needPro(); S.empName=''; S.empTax='1099'; S.sheet={kind:'emp'}; },
+  editemp(v){ const e=emp(v); S.empName=e?e.name:''; S.empTax=e?e.tax:'1099'; S.sheet={kind:'emp', id:v}; },
+  saveemp(v){
+    const nameEl=document.getElementById('ename'); const taxEl=document.getElementById('etax');
+    const name=(nameEl?nameEl.value:S.empName||'').trim(); if(!name) return;
+    const tax=(taxEl?taxEl.value:S.empTax)||'1099';
+    S.empName=name; S.empTax=tax;
+    if(v){const e=emp(v); if(e){e.name=name; e.tax=tax}}
+    else S.employers.push({id:uid(), name, tax});
+    S.sheet=null;
+  },
+  addtype(){ if(!canAddType()) return needPro(); S.typeName=''; S.typePay='hourly'; S.typeRate=150; S.sheet={kind:'type'}; },
+  edittype(v){ const t=typ(v); S.typeName=t?t.name:''; S.typePay=t?t.pay:'hourly'; S.typeRate=t?t.rate:150; S.sheet={kind:'type', id:v}; },
+  pickcolor(v){S._color=v},
+  savetype(v){
+    const nameEl=document.getElementById('tname'); const payEl=document.getElementById('tpay'); const rateEl=document.getElementById('trate');
+    const name=(nameEl?nameEl.value:S.typeName||'').trim(); if(!name) return;
+    const pay=(payEl?payEl.value:S.typePay)||'hourly';
+    if(!allowedPay(pay)) return needPro();
+    const rate=Number(rateEl?rateEl.value:S.typeRate)||0;
+    S.typeName=name; S.typePay=pay; S.typeRate=rate;
+    if(v){const t=typ(v); if(t){t.name=name; t.pay=pay; t.rate=rate; if(S._color) t.color=S._color}}
+    else S.types.push({id:uid(), name, color:S._color||COLORS[S.types.length%6], pay, rate, employerId:S.employers[0]?.id, cap:1600, flat:400, rate2:rate*1.2, tierHours:8});
+    S.sheet=null;
+  },
+  resetsample(){ const th=S.theme, pl=S.plan; S=sample(); S.theme=th; S.plan=pl; toast('Sample data restored') }
+};
+
+function setBind(path, value){
+  const parts=path.split('.');
+  let o=S;
+  for(let i=0;i<parts.length-1;i++) o=o[parts[i]];
+  const k=parts[parts.length-1];
+  if(k==='rate' || k==='days') o[k]=Number(value);
+  else o[k]=value;
+  if(path==='log.start' || path==='log.end'){
+    S.log.overnight = parseHM(S.log.end)<=parseHM(S.log.start);
+  }
+}
+
+const GUIDE = [
+  {t:'Home money card', d:'This month earned, pending, paid, and the month-over-month change.', go(){goTab('home')}},
+  {t:'Upcoming shift', d:'Planned or active shift with Log shift and the Pro timer pill.', go(){goTab('home')}},
+  {t:'Income goal', d:'Progress toward the monthly moonlighting goal.', go(){goTab('home')}},
+  {t:'Shifts calendar', d:'Color-coded dots, month view, and a day list.', go(){goTab('shifts'); S.shiftsView='cal'}},
+  {t:'Shifts list & filters', d:'Search, employer pills, and paid / unpaid / planned.', go(){goTab('shifts'); S.shiftsView='list'}},
+  {t:'Log a shift', d:'Employer, type, times, overnight, live pay preview, and Save.', go(){goTab('log'); S.logMode='form'}},
+  {t:'Live shift timer', d:'Pro timer with Lock Screen preview.', go(){ if(!isPro()){needPro(); return} goTab('log'); S.logMode='timer'}},
+  {t:'Reports', d:'Week, month, pay period, or custom totals and bars.', go(){goTab('reports'); S.screen=null}},
+  {t:'Pay reconciliation', d:'Pro: mark paid, enter the deposit, flag a short paycheck.', go(){A.gorecon()}},
+  {t:'Mileage & tax', d:'Pro: IRS mileage, deductions, 1099 vs W-2.', go(){A.goexp()}},
+  {t:'Export', d:'CSV on Free; PDF and 1099 summary on Pro.', go(){goTab('reports'); S.sheet={kind:'export'}}},
+  {t:'Settings & plan', d:'Free vs Pro, paywall, and Restore purchases.', go(){goTab('settings')}},
+  {t:'Employers', d:'Add or edit 1099 and W-2 workplaces.', go(){goTab('settings'); S.screen='employers'}},
+  {t:'Shift types', d:'Colors and the six pay structures.', go(){goTab('settings'); S.screen='types'}},
+  {t:'Credentials & CME', d:'Pro renewal badges and reminders.', go(){A.gocreds()}},
+  {t:'Calendar sync', d:'Pro preview for Amion, QGenda, and iCal.', go(){A.gocal()}},
+  {t:'Shift reminders', d:'Before and after reminders, included on Free.', go(){goTab('settings'); S.screen='reminders'}},
+  {t:'First-run setup', d:'Add an employer and the first shift type.', go(){A.opensetup()}}
+];
+
+function prepSample(plan){
+  const th=S.theme;
+  S=sample();
+  S.theme=th;
+  S.plan=plan||'free';
+}
+function prepSetup(){
+  const th=S.theme;
+  S=freshSetup();
+  S.theme=th;
+}
+
+const SC = [
+  {t:'First-run setup', tier:'Free', sum:['Setup asks for one employer and one shift type.','Free pay structures are Flat, Hourly, and Day rate.','Home opens as soon as setup is finished.'], steps:[
+    {c:'Tap Get started to open first-run setup.', g:'setup-begin', prep(){prepSetup(); S.setupStep=0}, a(){A.setupnext()}},
+    {c:'Confirm the employer name, then save it.', g:'setup-emp-save', prep(){S.screen='setup'; S.setupStep=1; if(!S.setupDraft.emp) S.setupDraft.emp='Memorial Hermann ER'}, a(){A.setupsaveemp()}},
+    {c:'Name the first shift type. ER Night Shift is a clear start.', g:'setup-type-name', prep(){S.setupStep=2; if(!S.setupDraft.type) S.setupDraft.type='ER Night Shift'}, a(){}},
+    {c:'Pick Hourly, a Free pay structure, then save the type.', g:'setup-pay-hourly', prep(){S.setupStep=2}, a(){S.setupDraft.pay='hourly'; A.setupsavetype()}},
+    {c:'Finish setup and land on Home.', g:'setup-done', prep(){S.setupStep=3}, a(){A.setupdone()}}
+  ]},
+  {t:'Log a flat-rate shift', tier:'Free', sum:['Weekend Call uses a Flat rate, so hours do not change the pay.','The live preview shows the flat amount before you save.','Saved shifts appear on Home and Shifts immediately.'], steps:[
+    {c:'Open Log from the center tab.', g:'tab-log', prep(){prepSample('free'); goTab('home')}, a(){goTab('log')}},
+    {c:'Choose Weekend Call, the flat-rate type at Bayou City Urgent Care.', g:'log-type-t2', prep(){goTab('log'); S.logMode='form'}, a(){A.logtype('t2')}},
+    {c:'Check the live pay preview. Flat rate stays $1,400.', g:'log-preview', prep(){A.logtype('t2')}, a(){}},
+    {c:'Save the completed shift.', g:'log-save', prep(){A.logtype('t2'); S.log.status='completed'}, a(){A.savelog()}}
+  ]},
+  {t:'Log an hourly shift with live pay preview', tier:'Free', sum:['Hourly pay is hours times the shift-type rate.','Changing start or end updates the preview.','ER Night Shift is overnight hourly work at Memorial Hermann ER.'], steps:[
+    {c:'Open the Log tab.', g:'tab-log', prep(){prepSample('free'); goTab('home')}, a(){goTab('log')}},
+    {c:'Pick ER Night Shift.', g:'log-type-t1', prep(){goTab('log'); S.log=defaultLog()}, a(){A.logtype('t1')}},
+    {c:'Review start and end times. Overnight is detected when end is before start.', g:'log-times', prep(){A.logtype('t1'); S.log.start='19:00'; S.log.end='07:00'; S.log.overnight=true}, a(){}},
+    {c:'The preview multiplies 12 hours by $185.', g:'log-preview', prep(){A.logtype('t1')}, a(){}},
+    {c:'Save the hourly shift.', g:'log-save', prep(){A.logtype('t1')}, a(){A.savelog()}}
+  ]},
+  {t:'Overnight shift or day-rate shift', tier:'Free', sum:['Overnight stays on when the clock crosses midnight.','Hospitalist Day uses Day rate, a Free structure.','Both still land in the same Shifts list.'], steps:[
+    {c:'Start a new log.', g:'tab-log', prep(){prepSample('free'); goTab('log'); S.log=defaultLog(); A.logtype('t1')}, a(){goTab('log')}},
+    {c:'Leave Overnight on for the 7:00 PM to 7:00 AM ER night.', g:'log-overnight', prep(){goTab('log'); A.logtype('t1'); S.log.overnight=true}, a(){}},
+    {c:'Save the overnight shift.', g:'log-save', prep(){A.logtype('t1'); S.log.overnight=true}, a(){A.savelog()}},
+    {c:'Log again and pick Hospitalist Day, which pays a Day rate.', g:'log-type-t3', prep(){goTab('log'); S.log=defaultLog(); S.log.start='07:00'; S.log.end='19:00'; S.log.overnight=false}, a(){A.logtype('t3')}},
+    {c:'The preview shows the day rate, then save.', g:'log-preview', prep(){A.logtype('t3')}, a(){A.savelog()}}
+  ]},
+  {t:'Edit a shift or override its amount', tier:'Free', sum:['Any saved shift can be opened from Shifts.','Override replaces the calculated amount when a contract differs.','The new amount updates Home and Reports.'], steps:[
+    {c:'Open the Shifts tab.', g:'tab-shifts', prep(){prepSample('free'); goTab('home')}, a(){goTab('shifts')}},
+    {c:'Switch to List and open a completed shift.', g:'shifts-view-list', prep(){goTab('shifts')}, a(){S.shiftsView='list'}},
+    {c:'Tap the first listed shift.', g:'shifts-item', prep(){S.shiftsView='list'}, a(){const s=filteredShifts().filter(x=>x.status==='completed').sort((a,b)=>b.date.localeCompare(a.date))[0]; if(s) A.openshift(s.id)}},
+    {c:'Override the amount if the paycheck used a different figure.', g:'shift-override', prep(){S.shiftsView='list'; A.openshift('s5'); S.ovAmt='2100'}, a(){S.ovAmt='2100'}},
+    {c:'Save the edited shift.', g:'shift-save', prep(){A.openshift('s5'); S.ovAmt='2100'}, a(){S.ovAmt='2100'; A.saveshift('s5')}}
+  ]},
+  {t:'Schedule a planned shift, then log it', tier:'Free', sum:['Planned shifts sit on the calendar before they are worked.','Shifts lists them under Scheduled / planned.','Log this shift turns the plan into a completed shift.'], steps:[
+    {c:'Open Log and set status to Planned.', g:'log-status-planned', prep(){prepSample('free'); goTab('log'); S.log=defaultLog(); A.logtype('t2'); S.log.date='2026-12-26'}, a(){A.logstatus('planned')}},
+    {c:'Save the planned Weekend Call.', g:'log-save', prep(){S.log.status='planned'; A.logtype('t2'); S.log.date='2026-12-26'}, a(){A.savelog()}},
+    {c:'Find it under Scheduled / planned.', g:'shifts-planned', prep(){goTab('shifts')}, a(){}},
+    {c:'Tap Log this shift after the work is done.', g:'shifts-log-planned', prep(){goTab('shifts')}, a(){const p=filteredShifts().filter(s=>s.status==='planned').sort((a,b)=>a.date.localeCompare(b.date))[0]; if(p) A.logplanned(p.id)}}
+  ]},
+  {t:'Use the live shift timer', tier:'Pro', sum:['The timer is a Pro tool on the Log tab.','Elapsed time ticks live and prices the shift as it runs.','Lock Screen preview shows the same timer pill.'], steps:[
+    {c:'Open Log. This scenario switches the demo to Pro.', g:'tab-log', prep(){prepSample('pro'); goTab('home')}, a(){goTab('log')}},
+    {c:'Switch Log into Timer mode.', g:'log-mode-timer', prep(){goTab('log'); S.logMode='form'}, a(){A.logmode('timer')}},
+    {c:'Start the timer.', g:'log-timer-start', prep(){S.logMode='timer'; S.timer.running=false}, a(){A.timerstart()}},
+    {c:'The Lock Screen shows the live timer pill. Tap it or Next to return.', g:'log-lock-pill', prep(){S.logMode='timer'; if(!S.timer.running) A.timerstart(); A.showlock()}, a(){A.hidelock()}},
+    {c:'Stop the timer to save the shift.', g:'log-timer-stop', prep(){S.lock=false; S.logMode='timer'; if(!S.timer.running) A.timerstart()}, a(){A.timerstop()}}
+  ]},
+  {t:'Browse and filter Shifts', tier:'Free', sum:['Calendar view paints each shift type in its own color.','List view is faster for scanning pay and status.','Search and employer pills narrow a busy month.'], steps:[
+    {c:'Open Shifts.', g:'tab-shifts', prep(){prepSample('free'); goTab('home')}, a(){goTab('shifts')}},
+    {c:'Use Calendar to see color-coded days.', g:'shifts-view-cal', prep(){goTab('shifts')}, a(){S.shiftsView='cal'}},
+    {c:'Switch to List.', g:'shifts-view-list', prep(){S.shiftsView='cal'}, a(){S.shiftsView='list'}},
+    {c:'Filter to Memorial Hermann ER.', g:'shifts-filter-emp', prep(){S.shiftsView='list'; S.filterEmp='all'}, a(){S.filterEmp='e1'}},
+    {c:'Search for a shift name such as Night.', g:'shifts-search', prep(){S.filterEmp='e1'}, a(){S.q='Night'}}
+  ]},
+  {t:'Review Reports and track an income goal', tier:'Free', sum:['Reports can total a week, month, pay period, or custom range.','Bars split earnings by employer and shift type.','The income goal tracks December moonlighting against the target.'], steps:[
+    {c:'Open Reports.', g:'tab-reports', prep(){prepSample('free'); goTab('home')}, a(){goTab('reports')}},
+    {c:'Try the Week period.', g:'reports-period-week', prep(){goTab('reports'); S.screen=null}, a(){S.reportPeriod='week'}},
+    {c:'Read the employer breakdown bars.', g:'reports-bars', prep(){S.reportPeriod='month'}, a(){}},
+    {c:'Check the income goal card.', g:'reports-goal', prep(){S.reportPeriod='month'}, a(){}},
+    {c:'Edit the goal amount.', g:'reports-goal-edit', prep(){}, a(){A.editgoal()}}
+  ]},
+  {t:'Mark paid and reconcile a short paycheck', tier:'Pro', sum:['Reconciliation compares expected pay with the deposit.','A smaller deposit flags a short paycheck and the variance.','This is how 1099 moonlighting gets checked after payday.'], steps:[
+    {c:'Open Reports. This scenario uses Pro.', g:'tab-reports', prep(){prepSample('pro'); goTab('home')}, a(){goTab('reports')}},
+    {c:'Open Pay reconciliation.', g:'reports-recon-link', prep(){goTab('reports'); S.screen=null}, a(){A.gorecon()}},
+    {c:'Open the December 18 ER night, already deposited short.', g:'recon-shift', prep(){A.gorecon()}, a(){A.openshift('s5')}},
+    {c:'The actual deposit field shows what landed.', g:'recon-actual', prep(){A.openshift('s5')}, a(){}},
+    {c:'The short-paycheck flag shows the variance.', g:'recon-flag', prep(){A.openshift('s5')}, a(){}}
+  ]},
+  {t:'Log mileage and deductible expenses', tier:'Pro', sum:['Mileage uses the IRS standard rate in this sample.','Parking and miles roll into the deductible total.','The tax card splits 1099 and W-2 earnings.'], steps:[
+    {c:'From Home, open Expenses. Pro is on for this scenario.', g:'qa-exp', prep(){prepSample('pro'); goTab('home')}, a(){A.goexp()}},
+    {c:'Review the mileage card.', g:'reports-mileage', prep(){A.goexp()}, a(){}},
+    {c:'Log another mileage trip.', g:'exp-mileage', prep(){A.goexp()}, a(){A.addexp()}},
+    {c:'Save the miles.', g:'exp-save', prep(){S.sheet={kind:'expense'}}, a(){A.saveexp()}},
+    {c:'Read the 1099 vs W-2 tax summary.', g:'reports-tax', prep(){A.goexp()}, a(){}}
+  ]},
+  {t:'Track credentials and CME renewals', tier:'Pro', sum:['Credentials show Current, Renew soon, or Expired.','DEA is inside the renewal window in this sample.','A reminder can be set 30 days before expiry.'], steps:[
+    {c:'Open Settings.', g:'tab-settings', prep(){prepSample('pro'); goTab('home')}, a(){goTab('settings')}},
+    {c:'Open Credentials & CME.', g:'settings-creds-link', prep(){goTab('settings'); S.screen=null}, a(){A.gocreds()}},
+    {c:'Open the DEA registration marked Renew soon.', g:'cred-dea', prep(){A.gocreds()}, a(){A.opencred('c2')}},
+    {c:'Set a renewal reminder.', g:'cred-remind', prep(){A.opencred('c2')}, a(){A.credremind()}}
+  ]},
+  {t:'Amion and iCal schedule sync', tier:'Pro', sum:['Calendar sync is a Pro preview, not a live hospital login.','Amion, QGenda, and iCal can be connected in the demo.','Import adds planned shifts you can log later.'], steps:[
+    {c:'Open Settings.', g:'tab-settings', prep(){prepSample('pro'); goTab('home')}, a(){goTab('settings')}},
+    {c:'Open Calendar sync.', g:'settings-cal-link', prep(){goTab('settings'); S.screen=null}, a(){A.gocal()}},
+    {c:'Connect the Amion preview.', g:'cal-amion', prep(){A.gocal()}, a(){A.sync('amion')}},
+    {c:'Import the sample schedule.', g:'cal-import', prep(){S.calSync.amion=true}, a(){A.importcal()}}
+  ]},
+  {t:'Export CSV, PDF, and 1099 vs W-2', tier:'Free/Pro', sum:['CSV export is included on Free.','PDF and the 1099 summary are Pro exports.','This scenario runs on Pro so every export can finish.'], steps:[
+    {c:'Open Reports.', g:'tab-reports', prep(){prepSample('pro'); goTab('home')}, a(){goTab('reports')}},
+    {c:'Open Export.', g:'reports-export', prep(){goTab('reports'); S.screen=null}, a(){A.openexport()}},
+    {c:'Export CSV, which Free also includes.', g:'export-csv', prep(){A.openexport()}, a(){A.doexport('csv')}},
+    {c:'Export the PDF report.', g:'export-pdf', prep(){A.openexport()}, a(){A.doexport('pdf')}},
+    {c:'Export the 1099 vs W-2 summary.', g:'export-1099', prep(){A.openexport()}, a(){A.doexport('1099')}}
+  ]},
+  {t:'Upgrade to Moonlight Pro and restore purchases', tier:'Free → Pro', sum:['The paywall lists the six Pro benefits.','Upgrade to Pro (Demo) unlocks the sample without a real charge.','Restore purchases turns Pro back on for this demo phone.'], steps:[
+    {c:'Start on Free and open Settings.', g:'tab-settings', prep(){prepSample('free'); goTab('home')}, a(){goTab('settings')}},
+    {c:'Open the plan card and the paywall.', g:'settings-paywall', prep(){goTab('settings'); S.plan='free'}, a(){A.openpaywall()}},
+    {c:'Read the six Pro benefits.', g:'paywall-benefits', prep(){A.openpaywall()}, a(){}},
+    {c:'Tap Upgrade to Pro (Demo).', g:'paywall-upgrade', prep(){A.openpaywall()}, a(){A.upgrade()}},
+    {c:'Restore purchases from the plan card.', g:'paywall-restore', prep(){S.sheet=null; goTab('settings'); S.plan='pro'}, a(){A.restore()}}
+  ]}
+];
+
+const cur = () => T && !T.done ? SC[T.sc].steps[T.i] : null;
+
+function enterStep(k){
+  T.i=k; T.acted=false; T.scrolled=false;
+  const stp=SC[T.sc].steps[k];
+  stp.prep?.();
+}
+function startTour(k){
+  if(!SC[k]) return;
+  U.mtab='app';
+  S.sheet=null; S.lock=false;
+  T={sc:k, i:0, done:false};
+  enterStep(0);
+  render();
+}
+function replayTo(k){
+  const sc=SC[T.sc];
+  sc.steps[0].prep?.();
+  for(let j=0;j<k;j++){
+    sc.steps[j].prep?.();
+    sc.steps[j].a?.();
+  }
+  T.done=false;
+  enterStep(k);
+}
+function tourNext(){
+  if(!T) return;
+  if(T.done){ nextScenario(); render(); return; }
+  const sc=SC[T.sc], stp=sc.steps[T.i];
+  if(!T.acted){ stp.prep?.(); stp.a?.(); T.acted=true; }
+  if(T.i>=sc.steps.length-1){ T.done=true; render(); return; }
+  enterStep(T.i+1); render();
+}
+function tourBack(){
+  if(!T) return;
+  if(T.done){ replayTo(T.i); render(); return; }
+  if(T.i===0) return;
+  replayTo(T.i-1); render();
+}
+function nextScenario(){
+  if(!T) return;
+  if(T.sc+1<SC.length) startTour(T.sc+1);
+  else { T=null; }
+}
+function endTour(){ T=null; }
+
+function tourTarget(){
+  const stp=cur(); if(!stp||!stp.g) return null;
+  return document.querySelector('#app [data-tour="'+stp.g+'"]');
+}
+function placeSpot(){
+  const scrn=document.getElementById('scrn');
+  scrn.querySelectorAll('.spot,.tapdot').forEach(n=>n.remove());
+  const el=tourTarget(); if(!el) return;
+  const host=scrn.getBoundingClientRect(), r=el.getBoundingClientRect();
+  if(!r.width || !host.width) return;
+  const z = host.width / (scrn.offsetWidth||host.width) || 1;
+  const spot=document.createElement('div');
+  spot.className='spot';
+  spot.style.left=((r.left-host.left)/z - 4)+'px';
+  spot.style.top=((r.top-host.top)/z - 4)+'px';
+  spot.style.width=(r.width/z + 8)+'px';
+  spot.style.height=(r.height/z + 8)+'px';
+  const dot=document.createElement('div');
+  dot.className='tapdot';
+  dot.style.left=((r.left+r.width/2-host.left)/z)+'px';
+  dot.style.top=((r.top+Math.min(r.height/2, 28*z)-host.top)/z)+'px';
+  scrn.appendChild(spot); scrn.appendChild(dot);
+  if(!T.scrolled){
+    T.scrolled=true;
+    const box=el.closest('.sheet')||el.closest('.scr');
+    if(box){
+      const b=box.getBoundingClientRect();
+      box.scrollTop += ((r.top-b.top) - (b.height/2 - r.height/2)) / z;
+    }
+  }
+  if(U.zoom && presenting()){
+    const ph=document.getElementById('phone'), mv=ph.closest('.pmove');
+    const p=ph.getBoundingClientRect(), H=innerHeight-48;
+    let y=r.top-p.top + r.height/2 - H/2;
+    mv.style.transform='translateY('+(-Math.max(0,Math.min(Math.max(0,p.height-H), Math.round(y))))+'px)';
+  }
+}
+
+function capHTML(big){
+  const sc=SC[T.sc], n=sc.steps.length;
+  const k='Scenario '+(T.sc+1)+' · '+sc.tier;
+  const cls=big?'tcap pp':'tcap';
+  if(T.done){
+    return `<div class="${cls} end"><div class="tc-h"><span class="tc-k">${k}</span><span class="tc-n">${n} of ${n}</span></div>
+      <div class="tc-t">What you just saw</div>
+      <ul class="tc-sum">${sc.sum.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      <div class="tc-b"><button data-s="tour:exit">Done</button><button class="pri" data-s="tour:nextsc">${T.sc+1<SC.length?'Next scenario':'Done'}</button></div></div>`;
+  }
+  const stp=sc.steps[T.i], last=T.i===n-1;
+  return `<div class="${cls}"><div class="tc-h"><span class="tc-k">${k}</span><span class="tc-n">Step ${T.i+1} of ${n}</span></div>
+    <div class="tc-t">${esc(sc.t)}</div>
+    <p class="tc-c">${esc(stp.c)}</p>
+    <p class="tc-hint">Tap the highlighted control, or press Next.</p>
+    <div class="tc-b"><button data-s="tour:back" ${T.i===0?'disabled':''}>Back</button><button data-s="tour:exit">Close</button><button class="pri" data-s="tour:next">${last?'Finish':'Next'}</button></div>
+    <div class="tc-dots">${sc.steps.map((_,j)=>`<i class="${j<=T.i?'on':''}"></i>`).join('')}</div></div>`;
+}
+
+function scListHTML(){
+  return `<div class="scl">${SC.map((s,i)=>`<button class="scb" data-s="tour:${i}" ${T&&T.sc===i?'aria-current="true"':''}><span class="no">${i+1}</span><span><span class="t">${esc(s.t)}${s.tier!=='Free'?`<span class="protag">${esc(s.tier)}</span>`:''}</span><span class="s">${s.steps.length} steps · ${esc(s.tier)}</span></span></button>`).join('')}</div>`;
+}
+function guideHTML(){
+  return `<div class="glist">${GUIDE.map((g,i)=>`<button class="gitem" data-s="guide:${i}"><b>${esc(g.t)}</b><span>${esc(g.d)}</span></button>`).join('')}</div>`;
+}
+
+function renderChrome(){
+  document.querySelectorAll('.planpill button').forEach(b=>{
+    const p=b.dataset.s.split(':')[1];
+    b.setAttribute('aria-pressed', String(S.plan===p));
+  });
+  document.querySelectorAll('.segv button').forEach(b=>{
+    b.setAttribute('aria-pressed', String(b.dataset.s==='view:'+U.view));
+  });
+  document.querySelectorAll('.mtabs button').forEach(b=>{
+    b.setAttribute('aria-pressed', String(b.dataset.s==='mtab:'+U.mtab));
+  });
+  const panel=document.getElementById('leftPanel');
+  panel.innerHTML = U.view==='guide' ? guideHTML() : scListHTML();
+  const pg=document.getElementById('pg');
+  if(isMobile() && U.mtab!=='app'){
+    if(U.mtab==='guide') pg.innerHTML=`<div class="mpv"><h2>Guide</h2>${guideHTML()}</div>`;
+    else if(U.mtab==='scn') pg.innerHTML=`<div class="mpv"><h2>Scenarios</h2>${scListHTML()}</div>`;
+    else pg.innerHTML=`<div class="mpv"><h2>More</h2>
+      <p class="notice">Sample data · nothing saved or sent</p>
+      <div class="crow"><button class="sb" data-s="reset:1">Start over</button><button class="sb" data-s="theme:toggle">Light / Dark</button></div>
+      <p class="fine">Free: 2 employers, 3 shift types, 1 goal, Flat / Hourly / Day rate, reminders, and CSV. Pro unlocks the timer, reconciliation, tax, credentials, calendar sync, extra pay structures, and PDF / 1099 exports.</p>
+      <p class="fine">Moonlight Shifts is a sample interactive guide. Nothing is stored.</p></div>`;
+  } else pg.innerHTML='';
+
+  const tc=document.getElementById('tcap');
+  const side=document.getElementById('side');
+  const wide=innerWidth>920 && !isMobile();
+  if(wide) side.insertBefore(tc, document.getElementById('leftPanel'));
+  else if(tc.parentNode===side) document.body.appendChild(tc);
+
+  const pres=presenting();
+  document.body.classList.toggle('present', pres);
+  document.body.classList.toggle('touring', !!T);
+  document.body.classList.toggle('pzoomed', !!(pres && U.zoom));
+  document.getElementById('pzoom').hidden=!(pres && T && !T.done);
+  document.getElementById('pzoom').textContent=U.zoom?'Whole phone':'Zoom in';
+  document.getElementById('stage').style.setProperty('--cropH', (innerHeight-48)+'px');
+
+  if(T && !pres) tc.innerHTML=capHTML(false);
+  else if(!pres) tc.innerHTML='';
+  const pp=document.getElementById('ppanel');
+  if(pres) pp.innerHTML = T ? capHTML(true) : `<div class="tcap pp"><p class="badge">Presenter mode</p><div class="tc-t">Pick a scenario</div>${scListHTML()}</div>`;
+  else pp.innerHTML='';
+
+  const cap=tc.querySelector('.tcap');
+  const mb=document.getElementById('mbar');
+  document.documentElement.style.setProperty('--mbH', (isMobile()? mb.offsetHeight : 0)+'px');
+  document.documentElement.style.setProperty('--capH', (isMobile() && cap ? cap.offsetHeight : 0)+'px');
+}
+
+function render(){
+  renderApp();
+  renderChrome();
+  placeSpot();
+}
+
+const SIDE={
+  reset(){ const th=S.theme; S=sample(); S.theme=th; T=null; U.present=false; U.zoom=false; U.mtab='app'; },
+  present(v){ U.present=v==='1'||v===1; if(!U.present) U.zoom=false; },
+  theme(){ S.theme = S.theme==='dark'?'light':'dark'; },
+  plan(v){ setPlan(v); },
+  view(v){ U.view=v; },
+  mtab(v){ U.mtab=v; },
+  tour(v){ if(v==='exit'){ endTour(); return } if(v==='next'){ tourNext(); return } if(v==='back'){ tourBack(); return } if(v==='nextsc'){ if(T&&T.done) nextScenario(); return } startTour(+v); },
+  guide(v){ T=null; GUIDE[+v].go(); U.mtab='app'; },
+  zoom(){ U.zoom=!U.zoom; }
+};
+
+document.getElementById('app').addEventListener('click', e=>{
+  const tourEl=e.target.closest('[data-tour]');
+  const el=e.target.closest('[data-a]');
+  const stp=cur();
+  if(stp && stp.g && tourEl && tourEl.dataset.tour===stp.g){
+    if(el && el.dataset.a!=='noop' && A[el.dataset.a]) A[el.dataset.a](el.dataset.v, el);
+    else if(stp.a) stp.a();
+    T.acted=true;
+    tourNext();
+    return;
+  }
+  if(!el) return;
+  if(el.dataset.a==='noop') return;
+  if(el.dataset.a==='closesh' && e.target.closest('.sheet') && !e.target.classList.contains('x') && e.target.closest('.x')==null) return;
+  const fn=A[el.dataset.a];
+  if(!fn) return;
+  fn(el.dataset.v, el);
+  render();
+});
+document.getElementById('app').addEventListener('input', e=>{
+  const t=e.target;
+  if(t.id==='q'){ S.q=t.value; render(); const n=document.getElementById('q'); if(n){n.focus(); n.setSelectionRange(n.value.length,n.value.length)} return; }
+  if(t.id==='ovamt'){ S.ovAmt=t.value; return; }
+  if(t.id==='depamt'){ S.depAmt=t.value; return; }
+  if(t.id==='gname'){ S.goalName=t.value; return; }
+  if(t.id==='gamt'){ S.goalAmt=t.value; return; }
+  if(t.id==='xmiles'){ S.expMiles=t.value; return; }
+  if(t.id==='xnote'){ S.expNote=t.value; return; }
+  if(t.id==='ename'){ S.empName=t.value; return; }
+  if(t.id==='tname'){ S.typeName=t.value; return; }
+  if(t.id==='trate'){ S.typeRate=t.value; return; }
+  if(t.dataset.bind){
+    setBind(t.dataset.bind, t.value);
+    if(t.dataset.bind.startsWith('log.')){
+      const prev=document.querySelector('[data-tour="log-preview"] b');
+      if(prev) prev.textContent=money2(liveAmount());
+      const hrs=document.querySelector('[data-tour="log-preview"] .mu');
+      if(hrs) hrs.textContent='Live pay preview · '+liveHours().toFixed(2)+' hours';
+    }
+  }
+});
+document.getElementById('app').addEventListener('change', e=>{
+  const t=e.target;
+  if(t.id==='etax'){ S.empTax=t.value; return; }
+  if(t.id==='tpay'){ S.typePay=t.value; return; }
+  if(t.dataset.bind){ setBind(t.dataset.bind, t.value); render(); }
+});
+document.addEventListener('click', e=>{
+  if(e.target.closest('#app')) return;
+  const b=e.target.closest('[data-s]'); if(!b) return;
+  const [k,v]=b.dataset.s.split(':');
+  if(!SIDE[k]) return;
+  SIDE[k](v); render();
+});
+document.getElementById('app').addEventListener('scroll', ()=>placeSpot(), true);
+addEventListener('resize', ()=>render());
+addEventListener('scroll', ()=>placeSpot(), true);
+addEventListener('keydown', e=>{
+  if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if(e.key==='Escape'){ if(S.sheet){S.sheet=null; render(); return} if(U.present){U.present=false; render(); return} if(T){T=null; render()} }
+  if(!T) return;
+  if(e.key==='ArrowRight'){ e.preventDefault(); tourNext(); }
+  if(e.key==='ArrowLeft'){ e.preventDefault(); tourBack(); }
+});
+setInterval(()=>{
+  if(S.timer.running){
+    const t=document.getElementById('tmr');
+    if(t) t.textContent=fmtElapsed(timerElapsed());
+    const pill=document.querySelector('[data-tour="log-lock-pill"]');
+    if(pill) pill.innerHTML='<b>Moonlight Shifts</b><br>Live timer · '+fmtElapsed(timerElapsed());
+  }
+}, 250);
+
+render();
+window.__moonlight={SC, GUIDE, get S(){return S}, get T(){return T}, startTour, tourNext, tourBack};
+}
+</script>
+</body>
+</html>
