@@ -25,7 +25,7 @@
 <meta name="twitter:image" content="https://moonlightshifts.com/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:ital,opsz,wght@1,9..144,560;1,9..144,640&family=Manrope:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
@@ -41,11 +41,9 @@
       <a href="#try">Try a shift</a>
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
-      <a href="/privacy">Privacy</a>
-      <a href="/support">Support</a>
     </nav>
     <div class="masthead__actions">
-      <a class="btn btn--indigo btn--small" data-app-store href="https://apps.apple.com/us/app/moonlight-shifts/id6839191693">App Store</a>
+      <a class="btn btn--indigo btn--small masthead__store" data-app-store href="https://apps.apple.com/us/app/moonlight-shifts/id6839191693">App Store</a>
       <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="site-menu">Menu</button>
     </div>
   </div>
@@ -56,6 +54,7 @@
     <a href="#pricing">Pricing</a>
     <a href="/privacy">Privacy</a>
     <a href="/support">Support</a>
+    <a data-app-store href="https://apps.apple.com/us/app/moonlight-shifts/id6839191693">App Store</a>
   </nav>
 </header>
 
@@ -76,16 +75,14 @@
       </svg>
     </div>
     <div class="wrap hero__grid">
-      <div>
-        <p class="eyebrow">Shift pay &amp; income tracker · Live on the App Store</p>
-        <h1 id="hero-title">Every shift <span class="serif">counts.</span></h1>
-        <p class="hand">Your nights are worth more than you think.</p>
-        <p class="hero__lede">Track call, moonlighting, and per-diem income across every employer — and watch it add up.</p>
+      <div class="hero__copy">
+        <h1 id="hero-title">Every shift <span class="accent">counts.</span></h1>
+        <p class="hero__lede">Track call, moonlighting, and per-diem pay across every employer.</p>
         <div class="hero__cta">
           <a class="btn btn--gold" data-app-store href="https://apps.apple.com/us/app/moonlight-shifts/id6839191693">Download on the App Store</a>
-          <a class="btn btn--ghost" href="#try">Try a shift ↓</a>
+          <a class="hero__try" href="#try">Try a shift ↓</a>
         </div>
-        <p class="hero__meta">Free to download · iPhone · iOS 16.4+ · Works offline, no account required</p>
+        <p class="hero__meta">Free on iPhone · Works offline</p>
       </div>
       <div class="hero__visual">
         <div class="phone" data-hero-phone>
@@ -113,17 +110,14 @@
             </div>
           </div>
         </div>
-        <p class="hero-note">Screens show sample data.</p>
       </div>
     </div>
   </section>
 
   <section class="story" id="story" data-story data-step="1" aria-labelledby="story-title">
     <div class="wrap story-intro">
-      <p class="eyebrow">The story of a shift</p>
       <h2 id="story-title">Follow one night, start to finish.</h2>
-      <p class="lead">A moonlighting shift lands on the calendar, the clock starts, the pay rules do the math, and Moonlight notices when the paycheck comes up short.</p>
-      <p class="hand">Even after a 7 PM to 7 AM.</p>
+      <p class="lead">A shift lands, the clock starts, the pay rules run, and Moonlight notices a short paycheck.</p>
     </div>
     <div class="story-track" data-story-track>
       <div class="story-progress" aria-hidden="true"><span data-story-progress></span></div>
@@ -131,22 +125,17 @@
         <div class="story-visual">
           <div class="story-stage" aria-hidden="true">
             <div class="story-scene is-active" data-story-scene="1">
-              <p class="label">Imported from Amion</p>
               <div class="story-card">
                 <div class="tile__head"><strong>Night Call</strong><span class="delta">On the books</span></div>
                 <p class="shift__where">Mercy General · Friday · 7:00 PM – 7:00 AM</p>
-              </div>
-              <div class="story-card">
-                <span class="label">Also available</span>
-                <p>QGenda · iCal · weekly repeats · Apple Calendar mirror</p>
+                <p class="shift__where">Imported from Amion</p>
               </div>
             </div>
             <div class="story-scene" data-story-scene="2">
-              <p class="label">Clocked in · 7:00 PM</p>
               <div class="story-card">
                 <span class="label">Live timer</span>
                 <div class="money money--xl" data-story-timer>00:00:00</div>
-                <p class="shift__where">Lock Screen Live Activity · break tracking</p>
+                <p class="shift__where">Clocked in · 7:00 PM</p>
               </div>
               <div class="story-card">
                 <span class="label">Live earnings</span>
@@ -154,19 +143,13 @@
               </div>
             </div>
             <div class="story-scene" data-story-scene="3">
-              <p class="label">Pay rules, done for you</p>
               <div class="story-card">
-                <strong>Base fee + hourly · overnight</strong>
+                <strong>Base fee + hourly</strong>
                 <p>$800 base + 4 hr × $200 after midnight</p>
                 <p class="money money--xl">$1,600</p>
               </div>
-              <div class="story-card">
-                <span class="label">Six structures</span>
-                <p>Flat, hourly, capped, tiered, base + hourly, day rate</p>
-              </div>
             </div>
             <div class="story-scene" data-story-scene="4">
-              <p class="label">Paycheck arrived</p>
               <div class="story-card">
                 <div class="tile__row"><span>Expected</span><strong>$1,600</strong></div>
                 <div class="tile__row"><span>Paid</span><strong>$1,200</strong></div>
@@ -175,63 +158,56 @@
               <span class="stamp">Short pay caught</span>
             </div>
             <div class="story-scene goal-surge" data-story-scene="5">
-              <p class="label">Kitchen reno</p>
               <div class="story-card">
                 <div class="tile__head"><span class="money money--xl">$32,000</span><span class="delta">▲ $3,800</span></div>
-                <p class="shift__where">of $60,000 · ahead of pace</p>
+                <p class="shift__where">Kitchen reno · of $60,000</p>
                 <span class="pace"><span class="pace__fill" data-story-goal style="width:38%"></span></span>
               </div>
             </div>
             <div class="story-scene" data-story-scene="6">
-              <p class="label">The month, kept</p>
               <div class="story-card">
                 <div class="tile__row"><span>Night</span><strong>$4,800</strong></div>
                 <div class="tile__row"><span>ICU</span><strong>$3,200</strong></div>
                 <div class="tile__row"><span>ED</span><strong>$2,200</strong></div>
               </div>
-              <div class="story-card">PDF reports · CSV · 1099 summary · widgets</div>
             </div>
           </div>
-          <p class="note">Screens show sample data.</p>
           <div class="story-now" data-story-now aria-hidden="true">
             <span class="story-n" data-story-now-n>01</span>
             <h3 data-story-now-h>The shift lands on the calendar.</h3>
-            <p data-story-now-b>Pick it up yourself, or import from Amion, QGenda, or iCal. Weekly repeats, calendar and list views, and reminders before and after.</p>
+            <p data-story-now-b>Pick it up yourself, or import from Amion, QGenda, or iCal.</p>
           </div>
         </div>
         <ol class="story-steps">
           <li class="story-step is-active" data-story-step="1" data-story-copy="1">
             <span class="story-n">01</span>
             <h3>The shift lands on the calendar.</h3>
-            <p>Pick it up yourself, or import from Amion, QGenda, or iCal. Weekly repeats, calendar and list views, and reminders before and after.</p>
-            <p class="hand">No more screenshotting the group text.</p>
+            <p>Pick it up yourself, or import from Amion, QGenda, or iCal.</p>
           </li>
           <li class="story-step" data-story-step="2" data-story-copy="2">
             <span class="story-n">02</span>
             <h3>Clock in at 7 PM.</h3>
-            <p>The live timer keeps running on the Lock Screen. Breaks come out of paid hours. Earnings tick while you work.</p>
+            <p>The live timer stays on the Lock Screen. Earnings tick while you work.</p>
           </li>
           <li class="story-step" data-story-step="3" data-story-copy="3">
             <span class="story-n">03</span>
             <h3>The pay rules do the math.</h3>
-            <p>Flat fee, hourly, capped hourly, tiered hourly, base fee + hourly, or day rate — including overnight and multi-day shifts.</p>
-            <p class="hand">Midnight should not require a spreadsheet.</p>
+            <p>Flat, hourly, capped, tiered, base + hourly, or day rate — including overnight shifts.</p>
           </li>
           <li class="story-step" data-story-step="4" data-story-copy="4">
             <span class="story-n">04</span>
             <h3>The paycheck comes up short.</h3>
-            <p>Reconciliation catches underpayments and unpaid shifts. Sample night: overdue $2,400, paid short −$400, unpaid $2,000.</p>
+            <p>Reconciliation catches the $400 that never arrived.</p>
           </li>
           <li class="story-step" data-story-step="5" data-story-copy="5">
             <span class="story-n">05</span>
-            <h3>The goal line surges ahead.</h3>
-            <p>Kitchen reno: $32,000 of $60,000, $3,800 ahead of pace. Every counted shift moves the bar.</p>
+            <h3>The goal line moves ahead.</h3>
+            <p>Kitchen reno: $32,000 of $60,000, $3,800 ahead of pace.</p>
           </li>
           <li class="story-step" data-story-step="6" data-story-copy="6">
             <span class="story-n">06</span>
             <h3>Moonlight keeps count.</h3>
-            <p>Reports by shift type, expenses, mileage, a 1099 summary, and widgets on the Home Screen and Lock Screen.</p>
-            <p class="hand">For the doctors who never clock out.</p>
+            <p>Reports, expenses, mileage, a 1099 summary, and widgets.</p>
           </li>
         </ol>
       </div>
@@ -240,14 +216,12 @@
 
   <section class="section" id="try" aria-labelledby="try-title">
     <div class="wrap">
-      <p class="eyebrow">Try a shift · Catch short pay</p>
       <h2 id="try-title">Run the night yourself.</h2>
-      <p class="lead">Pick a preset or a pay structure, change the hours, watch the payout move, then reconcile a paycheck that came in $400 light.</p>
-      <p class="hand">Go ahead. The stamp is the fun part.</p>
+      <p class="lead">Change the hours, watch the payout move, then reconcile a paycheck that came in $400 light.</p>
 
       <div class="play" data-play data-reconciled="false">
         <div>
-          <p class="label">Shift preset</p>
+          <p class="label">Shift</p>
           <div class="chip-row" role="group" aria-label="Shift presets">
             <button class="chip" type="button" data-preset="night" aria-pressed="true">Night Call</button>
             <button class="chip" type="button" data-preset="icu" aria-pressed="false">ICU</button>
@@ -256,7 +230,7 @@
           </div>
         </div>
         <div>
-          <p class="label">Pay structure</p>
+          <p class="label">Pay</p>
           <div class="chip-row" role="group" aria-label="Pay structures">
             <button class="chip" type="button" data-structure="flat" aria-pressed="true">Flat fee</button>
             <button class="chip" type="button" data-structure="hourly" aria-pressed="false">Hourly</button>
@@ -278,7 +252,7 @@
               <button class="btn btn--gold" type="button" data-play-reconcile>Reconcile Paycheck</button>
               <button class="btn btn--ghost" type="button" data-play-reset>Reset</button>
             </div>
-            <p class="note" data-play-status role="status">Flat fee · Flat fee $1,600 · 12.0 hr on the clock</p>
+            <p class="sr-status" data-play-status role="status">Flat fee $1,600 · 12.0 hr on the clock</p>
           </div>
           <div class="play-readout">
             <div class="play-stat">
@@ -303,16 +277,15 @@
             </div>
           </div>
         </div>
-        <p class="note">A demo with sample data, not the app itself. Moonlight records income; it does not move money.</p>
+        <p class="note">Sample data. Moonlight records income; it does not move money.</p>
       </div>
     </div>
   </section>
 
   <section class="section section--paper" id="features" aria-labelledby="features-title">
     <div class="wrap">
-      <p class="eyebrow">Built for how you actually work</p>
       <h2 id="features-title">Log it, plan it, reconcile it.</h2>
-      <p class="lead">Money stays the hero on every screen. Tap a view to see the sample phone change.</p>
+      <p class="lead">Tap a view to see the sample phone change.</p>
 
       <div class="feature-show">
         <div class="tabs" role="tablist" aria-label="App screens">
@@ -337,7 +310,7 @@
           </div>
           <div>
             <h3>Stay ahead of pace</h3>
-            <p class="lead">Set a goal, watch the pace line, and see whether tonight’s shift actually moves you forward.</p>
+            <p class="lead">Set a goal and see whether tonight’s shift moves you forward.</p>
           </div>
         </div>
 
@@ -355,10 +328,7 @@
           </div>
           <div>
             <h3>Log in seconds</h3>
-            <p class="lead">Six pay structures, overnight and multi-day shifts, and a live timer with Lock Screen Live Activity.</p>
-            <div class="pay-pills">
-              <span>Flat fee</span><span>Hourly</span><span>Capped hourly</span><span>Tiered hourly</span><span>Base + hourly</span><span>Day rate</span>
-            </div>
+            <p class="lead">Six pay structures, overnight shifts, and a live timer with Lock Screen Live Activity.</p>
           </div>
         </div>
 
@@ -376,7 +346,7 @@
           </div>
           <div>
             <h3>See where it comes from</h3>
-            <p class="lead">Earnings by shift type, expenses, mileage and deductions, PDF reports, CSV export, and a 1099 summary.</p>
+            <p class="lead">Earnings by shift type, expenses, mileage, PDF reports, and a 1099 summary.</p>
           </div>
         </div>
 
@@ -395,7 +365,7 @@
           </div>
           <div>
             <h3>Catch underpayments</h3>
-            <p class="lead">Mark paychecks paid and spot the $400 that never arrived — before it becomes last quarter’s mystery.</p>
+            <p class="lead">Mark paychecks paid and spot the $400 that never arrived.</p>
           </div>
         </div>
       </div>
@@ -403,30 +373,28 @@
       <div class="cards cards--4">
         <article class="card">
           <h3>Credentials &amp; CME</h3>
-          <p>Expiry reminders so licenses, DEA, and certifications never lapse. CME hours stay with the renewal cycle.</p>
+          <p>Expiry reminders for licenses, DEA, and certifications.</p>
         </article>
         <article class="card">
           <h3>Schedule import</h3>
-          <p>Amion, QGenda, or iCal. Weekly repeats, calendar and list views, Apple Calendar mirror, pre- and post-shift reminders.</p>
+          <p>Amion, QGenda, or iCal, with weekly repeats and reminders.</p>
         </article>
         <article class="card">
           <h3>Deductions &amp; 1099</h3>
-          <p>Mileage, expenses, tax-ready exports, and a 1099 summary dated by the day income was paid.</p>
+          <p>Mileage, expenses, and a 1099 summary dated by pay day.</p>
         </article>
         <article class="card">
           <h3>Offline-first privacy</h3>
-          <p>Works offline. Signing in to sync is optional. Home Screen and Lock Screen widgets keep the month in view.</p>
+          <p>Works offline. Signing in to sync is optional.</p>
         </article>
       </div>
-      <p class="note">Screens show sample data.</p>
     </div>
   </section>
 
   <section class="section" id="pricing" aria-labelledby="pricing-title">
     <div class="wrap">
-      <p class="eyebrow">Pricing</p>
-      <h2 id="pricing-title">Free to start. Pro when you want the full count.</h2>
-      <p class="lead">Core shift logging is free, offline, and needs no account. Moonlight Pro adds reconciliation, the timer, and the rest of the money tools.</p>
+      <h2 id="pricing-title">Free to start. Pro when you want more.</h2>
+      <p class="lead">Core logging is free and offline. Pro adds reconciliation, the timer, and the rest of the money tools.</p>
       <div class="billing" data-billing="yearly" role="group" aria-label="Billing period">
         <button type="button" data-period="monthly" aria-pressed="false">Monthly</button>
         <button type="button" data-period="yearly" aria-pressed="true">Yearly · save $19.89</button>
@@ -434,7 +402,7 @@
       <div class="price-grid">
         <article class="price">
           <h3>Free</h3>
-          <p>Core shift logging, offline-first, no account required.</p>
+          <p>Core shift logging, no account required.</p>
           <p class="amount">$0</p>
           <ul>
             <li>Log shifts and watch income add up</li>
@@ -463,7 +431,6 @@
 
   <section class="section" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
-      <p class="eyebrow">Plain answers</p>
       <h2 id="faq-title">Asked after a night shift.</h2>
       <div class="faq">
         <details>
@@ -496,27 +463,8 @@
 
   <section class="band" aria-labelledby="band-title">
     <div class="wrap">
-      <p class="eyebrow">For the doctors who never clock out</p>
       <h2 id="band-title">Your nights are worth more than you think.</h2>
-      <p class="hand" style="color:#d8b06a">Moonlight keeps count.</p>
-      <p style="margin-top:1.4rem"><a class="btn btn--gold" data-app-store href="https://apps.apple.com/us/app/moonlight-shifts/id6839191693">Download on the App Store</a></p>
-    </div>
-  </section>
-
-  <section class="section" aria-label="Privacy and support">
-    <div class="wrap">
-      <p class="lead">Moonlight works offline, and signing in to sync is optional.</p>
-      <div class="help-grid">
-        <a class="help-card" href="/privacy">
-          <h2>Privacy Policy</h2>
-          <p>What the app stores, what leaves your device, and what we never receive.</p>
-        </a>
-        <a class="help-card" href="/support">
-          <h2>Support</h2>
-          <p>Common questions, the timer, reminders, connected schedules, and exports.</p>
-        </a>
-      </div>
-      <p class="note">Questions? Email <a href="mailto:support@moonlightshifts.com">support@moonlightshifts.com</a>.</p>
+      <p><a class="btn btn--gold" data-app-store href="https://apps.apple.com/us/app/moonlight-shifts/id6839191693">Download on the App Store</a></p>
     </div>
   </section>
 </main>
