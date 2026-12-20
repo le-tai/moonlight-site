@@ -126,7 +126,7 @@
     if (active && storyNowN && storyNowH && storyNowB) {
       storyNowN.textContent = active.querySelector(".story-n")?.textContent || "";
       storyNowH.textContent = active.querySelector("h3")?.textContent || "";
-      const body = active.querySelector("p:not(.hand)");
+      const body = active.querySelector("p");
       storyNowB.textContent = body?.textContent || "";
     }
   };
