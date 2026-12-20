@@ -346,15 +346,24 @@ a {
   margin-top: 1.55rem;
 }
 
-.hero__try {
+a.hero__try,
+a.hero__try:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.2rem;
   color: var(--on-night);
   font-weight: 700;
+  letter-spacing: -0.015em;
   text-decoration: none;
-  text-underline-offset: 0.22em;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.hero__try:hover {
-  text-decoration: underline;
+a.hero__try:hover,
+a.hero__try:focus-visible {
+  color: var(--gold);
+  text-decoration: none;
 }
 
 .hero__meta {
@@ -1229,7 +1238,10 @@ a {
     width: 100%;
   }
 
-  .hero__try {
+  a.hero__try {
+    width: 100%;
+    min-height: 2.85rem;
+    padding: 0.55rem 0.4rem;
     text-align: center;
   }
 
